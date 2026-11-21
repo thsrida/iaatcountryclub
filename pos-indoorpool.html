@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -182,6 +182,45 @@
 @media print{#clubModuleNav,header,footer,.no-print{display:none!important}.party-panel{background:white!important;color:black!important}}
 </style>
 
+
+<style id="party-module-polish">
+/* Events module: Pool-inspired light theme by default, optional dark mode */
+#partyModule{width:100%;max-width:none;margin:0;padding:clamp(8px,1.3vw,18px)!important;box-sizing:border-box;}
+#partyModule *{box-sizing:border-box;}
+#partyModule .party-panel{background:rgba(255,255,255,.94);color:#0f172a;border:1px solid rgba(14,165,233,.18);box-shadow:0 8px 28px rgba(15,23,42,.07);backdrop-filter:blur(12px);}
+#partyModule .party-stat{background:rgba(255,255,255,.92);border:1px solid #e2e8f0;border-radius:18px;padding:clamp(12px,1.4vw,18px);box-shadow:0 5px 20px rgba(15,23,42,.04);}
+#partyModule .party-label{color:#475569;}
+#partyModule .party-input{background:#f8fafc;color:#0f172a;border-color:#cbd5e1;border-radius:12px;min-height:44px;}
+#partyModule .party-input::placeholder{color:#94a3b8;}
+#partyModule .party-input:focus{border-color:#0ea5e9;box-shadow:0 0 0 3px #0ea5e91b;}
+#partyModule h2,#partyModule h3,#partyModule h4{color:#0f172a;}
+#partyModule p,#partyModule .text-slate-300,#partyModule .text-slate-400,#partyModule .text-slate-500{color:#64748b;}
+#partyModule .text-white:not(button):not(.party-action){color:#0f172a!important;}
+#partyModule .text-amber-300{color:#b45309!important;}
+#partyModule .text-sky-300,#partyModule .text-sky-400{color:#0284c7!important;}
+#partyModule .text-emerald-300,#partyModule .text-emerald-400{color:#059669!important;}
+#partyModule .bg-slate-800,#partyModule .bg-slate-900{background:#f1f5f9!important;}
+#partyModule .border-white\/10{border-color:#e2e8f0!important;}
+#partyModule table thead{color:#64748b;}
+#partyModule table tbody{color:#0f172a;}
+#partyModule .overflow-x-auto{max-width:100%;}
+html.dark #partyModule .party-panel{background:linear-gradient(145deg,rgba(15,23,42,.97),rgba(30,41,59,.94));color:#f8fafc;border-color:rgba(234,179,8,.22);box-shadow:0 22px 60px rgba(2,6,23,.18);}
+html.dark #partyModule .party-stat{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.09);}
+html.dark #partyModule .party-label{color:#cbd5e1;}
+html.dark #partyModule .party-input{background:rgba(2,6,23,.55);color:#f8fafc;border-color:rgba(148,163,184,.25);}
+html.dark #partyModule .party-input::placeholder{color:#94a3b8;}
+html.dark #partyModule h2,html.dark #partyModule h3,html.dark #partyModule h4,html.dark #partyModule .text-white{color:#f8fafc!important;}
+html.dark #partyModule p,html.dark #partyModule .text-slate-300{color:#cbd5e1;}
+html.dark #partyModule .text-slate-400{color:#94a3b8;}
+html.dark #partyModule .text-slate-500{color:#64748b;}
+html.dark #partyModule .text-amber-300{color:#fcd34d!important;}
+html.dark #partyModule .text-sky-300,html.dark #partyModule .text-sky-400{color:#38bdf8!important;}
+html.dark #partyModule .text-emerald-300,html.dark #partyModule .text-emerald-400{color:#34d399!important;}
+html.dark #partyModule .bg-slate-800,html.dark #partyModule .bg-slate-900{background:#1e293b!important;}
+@media(max-width:640px){#partyModule{padding:7px!important;}#partyModule .party-panel{border-radius:16px!important;padding:13px!important;}#partyModule h2{font-size:1.55rem!important;line-height:1.25;}#partyModule .party-input{font-size:16px;}#partyModule .party-stat{padding:12px;border-radius:15px;}#partyModule table{font-size:11px;}}
+@media(min-width:1024px){#partyModule{padding:12px!important;}}
+</style>
+
 </head>
 <body class="bg-slate-100 dark:bg-mono-950 text-mono-900 dark:text-mono-50 font-sans min-h-screen w-full flex flex-col antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300">
 
@@ -325,75 +364,108 @@
 
     <!-- Top Navigation Bar -->
     <header class="bg-white/90 dark:bg-mono-900/90 backdrop-blur-md border-b border-slate-200 dark:border-mono-800 sticky top-0 z-30 shadow-xs w-full transition-colors">
-        <div class="w-full px-3 sm:px-5 h-20 flex items-center justify-between gap-2 sm:gap-4">
-            <div class="flex items-center gap-2 sm:gap-4">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-slate-50 dark:bg-mono-800 rounded-2xl border border-slate-200 dark:border-mono-700 p-1.5 flex items-center justify-center shrink-0 shadow-sm">
-                    <img src="https://j.top4top.io/p_394764vo31.png" alt="Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/100x100/0ea5e9/ffffff?text=Iaat'">
-                </div>
-                <div>
-                    <h1 class="text-base sm:text-xl font-black text-mono-950 dark:text-white tracking-tight flex items-center gap-2">
-                        <span>Iaat Country Club</span>
-                        <span class="text-[10px] bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 px-2 py-0.5 rounded-full hidden sm:inline-block">نظام المسبح</span>
-                    </h1>
-                    <div class="flex items-center gap-2 mt-0.5 flex-wrap">
-                        <span id="currentUserBadge" class="text-[11px] bg-slate-100 dark:bg-mono-800 text-mono-900 dark:text-mono-200 px-2 py-0.5 rounded-lg font-bold border border-slate-200 dark:border-mono-700">المستخدم: -</span>
-                        <span id="serverStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" id="statusDot"></span>
-                            <span id="statusText">جاري الاتصال...</span>
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Actions Header -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <button onclick="openSubscriptionDetailsModal()" class="p-2.5 sm:px-3 bg-gradient-to-r from-amber-500/10 to-gold-500/10 hover:from-amber-500/20 hover:to-gold-500/20 text-amber-600 dark:text-gold-400 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-amber-500/30" title="تفاصيل باقة الخدمات والاشتراك (180$)">
-                    <i class="fa-solid fa-gem text-gold-500"></i>
-                    <span class="hidden md:inline">باقة 180$</span>
-                </button>
-
-                <button onclick="toggleClubLanguage()" class="p-2.5 sm:px-3 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-xl text-xs font-black transition border border-indigo-200 dark:border-indigo-800" title="العربية / English"><i class="fa-solid fa-language"></i><span class="ml-1">AR / EN</span></button>
-                <button onclick="toggleDarkMode()" class="p-2.5 bg-slate-100 dark:bg-mono-800 hover:bg-slate-200 dark:hover:bg-mono-700 text-mono-800 dark:text-amber-400 rounded-xl text-xs font-bold transition border border-slate-200 dark:border-mono-700" title="تبديل الوضع الليلي">
-                    <i class="fa-solid fa-moon dark:hidden"></i>
-                    <i class="fa-solid fa-sun hidden dark:inline"></i>
-                </button>
-
-                <button id="exportExcelBtn" onclick="exportToCSV()" class="hidden p-2.5 sm:px-3 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-400 rounded-xl text-xs font-bold transition items-center gap-1.5 border border-emerald-200 dark:border-emerald-800" title="تصدير السجلات إلى CSV/Excel">
-                    <i class="fa-solid fa-file-excel"></i>
-                    <span class="hidden md:inline">تصدير اكسل</span>
-                </button>
-
-                <button id="resetAllBtn" onclick="promptResetAllData()" class="hidden p-2.5 sm:px-3 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-400 rounded-xl text-xs font-bold transition items-center gap-1.5 border border-rose-200 dark:border-rose-800" title="تصفية البيانات (إدارة)">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span class="hidden md:inline">تصفية الكل</span>
-                </button>
-
-                <button id="syncSysBtn" onclick="triggerCmdSync()" class="hidden p-2.5 sm:px-3 bg-sky-50 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-400 rounded-xl text-xs font-bold transition items-center gap-1.5 border border-sky-200 dark:border-sky-800" title="مزامنة النظام">
-                    <i class="fa-solid fa-rotate" id="refreshIcon"></i>
-                    <span class="hidden md:inline">مزامنة</span>
-                </button>
-
-                <button onclick="toggleFullScreen()" class="p-2.5 sm:px-3 bg-slate-100 dark:bg-mono-800 hover:bg-slate-200 dark:hover:bg-mono-700 text-mono-900 dark:text-mono-100 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-slate-200 dark:border-mono-700" title="ملء الشاشة">
-                    <i class="fa-solid fa-expand" id="fullScreenIcon"></i>
-                </button>
-
-                <button onclick="lockSystem()" class="p-2.5 sm:px-3 bg-mono-950 hover:bg-mono-800 dark:bg-mono-800 dark:hover:bg-mono-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm" title="قفل النظام">
-                    <i class="fa-solid fa-lock"></i>
-                </button>
-            </div>
+        <div class="iaat-topbar-layout">
+            <div class="iaat-topbar-logo"><img src="https://j.top4top.io/p_394764vo31.png" alt="IAAT logo"></div>
+            <div class="iaat-topbar-title"><strong>IAAT CLUB OS</strong><small>COUNTRY CLUB MANAGEMENT</small></div>
+            <button id="premiumMenuTrigger" type="button" onclick="togglePremiumMenu(true)" class="premium-menu-trigger" aria-label="فتح القائمة الرئيسية">
+                <span class="menu-trigger-icon"><i class="fa-solid fa-bars-staggered"></i></span>
+            </button>
         </div>
     </header>
 
-    <!-- Club OS Module Navigation -->
+    <!-- Animated premium side menu -->
+    <div id="premiumMenuOverlay" class="premium-menu-overlay" onclick="togglePremiumMenu(false)"></div>
+    <aside id="premiumSideMenu" class="premium-side-menu" aria-label="القائمة الجانبية" aria-hidden="true">
+      <div class="premium-menu-head">
+        <div class="premium-menu-brand"><img src="https://j.top4top.io/p_394764vo31.png" alt="Iaat Club"><div><strong>Iaat Club OS</strong><small>CONTROL CENTER</small></div></div>
+        <button class="premium-close-btn" onclick="togglePremiumMenu(false)" aria-label="إغلاق القائمة"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="premium-menu-welcome"><div class="welcome-orb"><i class="fa-solid fa-user-shield"></i></div><div><small>أهلاً بك من جديد</small><strong id="sideMenuUserName">المستخدم</strong><span class="welcome-status"><i></i> الجلسة نشطة</span></div></div>
+      <div class="menu-server-card" id="menuServerCard"><div class="server-card-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div><div class="server-card-copy"><strong>اتصال السيرفر</strong><small id="menuServerStatusText">جاري التحقق من الاتصال...</small></div><span id="menuServerStatusDot" class="server-card-dot pending"></span></div>
+      <div class="premium-menu-section-label">إدارة النظام</div>
+      <div class="premium-menu-actions">
+        <button id="exportExcelBtn" onclick="exportToCSV()" class="hidden premium-menu-action emerald"><span class="action-icon"><i class="fa-solid fa-file-excel"></i></span><span><b>تصدير Excel</b><small>تحميل سجلات المشتركين</small></span></button>
+        <button id="syncSysBtn" onclick="triggerCmdSync()" class="hidden premium-menu-action sky"><span class="action-icon"><i class="fa-solid fa-rotate" id="refreshIcon"></i></span><span><b>مزامنة النظام</b><small>تحديث وربط البيانات</small></span></button>
+        <button id="resetAllBtn" onclick="promptResetAllData()" class="hidden premium-menu-action rose"><span class="action-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><span><b>تصفية كل البيانات</b><small>إجراء إداري حساس</small></span></button>
+        <button onclick="openSubscriptionDetailsModal()" class="premium-menu-action gold"><span class="action-icon"><i class="fa-solid fa-gem"></i></span><span><b>الباقة والاشتراك</b><small>تفاصيل خدمات النظام</small></span></button>
+        <button onclick="toggleDarkMode()" class="premium-menu-action neutral"><span class="action-icon"><i class="fa-solid fa-moon"></i></span><span><b>الوضع الليلي</b><small>تبديل مظهر الواجهة</small></span></button>
+        <button onclick="toggleFullScreen()" class="premium-menu-action neutral"><span class="action-icon"><i class="fa-solid fa-expand" id="fullScreenIcon"></i></span><span><b>ملء الشاشة</b><small>توسيع مساحة العمل</small></span></button>
+      </div>
+      <div class="premium-menu-spacer"></div>
+      <button onclick="togglePremiumMenu(false);lockSystem()" class="premium-logout-action"><span class="action-icon"><i class="fa-solid fa-right-from-bracket"></i></span><span><b>تسجيل خروج</b><small>إنهاء الجلسة بأمان</small></span><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="premium-menu-foot">IAAT COUNTRY CLUB <span>•</span> SECURE SESSION</div>
+    </aside>
+    <style id="premium-menu-trigger-polish">
+      .iaat-topbar-layout{width:100%;height:76px;padding:0 12px;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:8px}
+      .iaat-topbar-logo{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#fff;border:1px solid #e2e8f0;padding:4px;box-shadow:0 3px 12px rgba(15,23,42,.08)}
+      .iaat-topbar-logo img{width:100%;height:100%;object-fit:contain}
+      .iaat-topbar-title{text-align:center;min-width:0;line-height:1.1;color:#0f172a}
+      .iaat-topbar-title strong{display:block;font-weight:1000;font-size:clamp(13px,3vw,18px);letter-spacing:.08em;white-space:nowrap}
+      .iaat-topbar-title small{display:block;font-size:8px;font-weight:800;letter-spacing:.13em;color:#0284c7;margin-top:5px;white-space:nowrap}
+      .premium-menu-trigger{grid-column:3;justify-self:end;width:46px;height:46px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:14px;background:#fff;color:#0f172a;border:1px solid #dbe3ed;box-shadow:0 5px 16px rgba(15,23,42,.09);transition:.22s}
+      .premium-menu-trigger:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(14,165,233,.14);border-color:#bae6fd}
+      .menu-trigger-icon{width:100%;height:100%;display:grid;place-items:center;font-size:18px}
+      html.dark .premium-menu-trigger{background:#fff;color:#0f172a;border-color:#dbe3ed}
+      @media(max-width:420px){.iaat-topbar-layout{height:68px;padding:0 9px;grid-template-columns:42px minmax(0,1fr) 42px;gap:5px}.iaat-topbar-logo,.premium-menu-trigger{width:38px;height:38px;border-radius:12px}.iaat-topbar-title strong{font-size:12px}.iaat-topbar-title small{font-size:7px}}
+    </style>
+    <style id="premium-side-menu-style">
+      .menu-server-card{display:flex;align-items:center;gap:11px;padding:12px 13px;margin:0 0 17px;border-radius:16px;background:linear-gradient(120deg,#f0fdf4,#ecfeff);border:1px solid #bbf7d0;color:#14532d}.server-card-icon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#dcfce7;color:#16a34a}.server-card-copy{flex:1}.server-card-copy strong{display:block;font-size:11px;font-weight:900}.server-card-copy small{display:block;font-size:9px;font-weight:700;color:#64748b;margin-top:3px}.server-card-dot{width:9px;height:9px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 4px #f59e0b20}.server-card-dot.connected{background:#22c55e;box-shadow:0 0 0 4px #22c55e20}.server-card-dot.disconnected{background:#f43f5e;box-shadow:0 0 0 4px #f43f5e20}.server-card-dot.pending{background:#f59e0b}html.dark .menu-server-card{background:linear-gradient(120deg,#052e1a,#082f49);border-color:#14532d;color:#dcfce7}html.dark .server-card-copy small{color:#94a3b8}
+      .premium-menu-overlay{position:fixed;inset:0;background:rgba(2,6,23,.52);backdrop-filter:blur(4px);z-index:70;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+      .premium-side-menu{position:fixed;z-index:71;top:0;bottom:0;right:0;width:min(390px,92vw);padding:18px;display:flex;flex-direction:column;background:linear-gradient(160deg,#fff 0%,#f8fafc 58%,#eff6ff 100%);color:#0f172a;border-left:1px solid #dbeafe;box-shadow:-28px 0 80px rgba(2,6,23,.3);transform:translateX(110%);transition:transform .38s cubic-bezier(.2,.8,.2,1);overflow:auto}
+      html.dark .premium-side-menu{background:linear-gradient(160deg,#0f172a,#020617 80%);color:#f8fafc;border-color:#1e293b}
+      body.premium-menu-open .premium-menu-overlay{opacity:1;visibility:visible}body.premium-menu-open .premium-side-menu{transform:translateX(0)}
+      .premium-menu-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:15px;border-bottom:1px solid rgba(148,163,184,.22)}.premium-menu-brand{display:flex;align-items:center;gap:11px}.premium-menu-brand img{width:45px;height:45px;object-fit:contain;padding:5px;border-radius:14px;background:#fff;border:1px solid #e2e8f0}.premium-menu-brand strong{display:block;font-size:15px;font-weight:900}.premium-menu-brand small{display:block;font-size:9px;font-weight:900;letter-spacing:.18em;color:#0ea5e9;margin-top:2px}.premium-close-btn{width:38px;height:38px;border-radius:13px;border:1px solid rgba(148,163,184,.25);background:rgba(148,163,184,.1);font-size:16px;transition:.2s}.premium-close-btn:hover{transform:rotate(90deg);background:rgba(14,165,233,.12)}
+      .premium-menu-welcome{margin:18px 0 20px;padding:15px;display:flex;align-items:center;gap:12px;border-radius:20px;background:linear-gradient(120deg,rgba(14,165,233,.11),rgba(56,189,248,.04));border:1px solid rgba(14,165,233,.18)}.welcome-orb{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#0284c7,#38bdf8);color:white;box-shadow:0 7px 20px #0ea5e930}.premium-menu-welcome small,.premium-menu-welcome strong,.welcome-status{display:block}.premium-menu-welcome small{font-size:10px;color:#64748b;font-weight:700}.premium-menu-welcome strong{font-size:15px;font-weight:900;margin:2px 0}.welcome-status{font-size:9px;color:#10b981;font-weight:800}.welcome-status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;margin-left:4px;box-shadow:0 0 0 3px #10b98120}
+      .premium-menu-section-label{font-size:10px;font-weight:900;color:#94a3b8;letter-spacing:.12em;margin:0 2px 9px}.premium-menu-actions{display:flex;flex-direction:column;gap:8px}.premium-menu-action{display:flex;align-items:center;gap:12px;width:100%;text-align:right;padding:11px 12px;border-radius:16px;border:1px solid rgba(148,163,184,.22);background:rgba(255,255,255,.72);transition:.2s}.premium-menu-action:hover{transform:translateX(-3px);box-shadow:0 8px 22px rgba(15,23,42,.06)}html.dark .premium-menu-action{background:rgba(30,41,59,.55);border-color:rgba(148,163,184,.15)}.premium-menu-action .action-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:15px;flex-shrink:0}.premium-menu-action b{display:block;font-size:12px;font-weight:900}.premium-menu-action small{display:block;font-size:9px;color:#94a3b8;margin-top:3px;font-weight:700}.premium-menu-action.emerald .action-icon{background:#10b98118;color:#059669}.premium-menu-action.sky .action-icon{background:#0ea5e918;color:#0284c7}.premium-menu-action.rose .action-icon{background:#f43f5e18;color:#e11d48}.premium-menu-action.gold .action-icon{background:#eab30818;color:#ca8a04}.premium-menu-action.neutral .action-icon{background:#64748b18;color:#64748b}.premium-menu-spacer{flex:1;min-height:18px}.premium-logout-action{display:flex;align-items:center;gap:12px;width:100%;text-align:right;padding:13px;border-radius:17px;color:#e11d48;background:#fff1f2;border:1px solid #fecdd3;margin-top:12px;transition:.2s}.premium-logout-action:hover{background:#ffe4e6;transform:translateY(-1px)}.premium-logout-action .action-icon{width:38px;height:38px;border-radius:12px;background:#e11d4810;display:grid;place-items:center}.premium-logout-action span:nth-child(2){flex:1}.premium-logout-action b{display:block;font-size:12px;font-weight:900}.premium-logout-action small{display:block;font-size:9px;color:#fb7185;margin-top:3px}.premium-menu-foot{text-align:center;font:900 8px 'Fira Code',monospace;letter-spacing:.15em;color:#94a3b8;padding:14px 0 2px}.premium-menu-foot span{color:#0ea5e9;margin:0 5px}
+      @media(prefers-reduced-motion:reduce){.premium-menu-overlay,.premium-side-menu,.premium-menu-action,.premium-close-btn{transition:none!important}}
+    </style>
+    <script>
+      function togglePremiumMenu(open){document.body.classList.toggle('premium-menu-open',!!open);const menu=document.getElementById('premiumSideMenu');if(menu)menu.setAttribute('aria-hidden',open?'false':'true');if(open){const user=sessionStorage.getItem('iaat_logged_user')||'المستخدم';const label=document.getElementById('sideMenuUserName');if(label)label.textContent=user;}}
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')togglePremiumMenu(false)});
+      document.addEventListener('click',e=>{if(e.target.closest('#premiumSideMenu .premium-menu-action'))togglePremiumMenu(false)});
+    </script>
 
-    <nav id="clubModuleNav" class="sticky top-20 z-20 w-full px-2 sm:px-3 py-2 bg-slate-100/90 dark:bg-mono-950/90 backdrop-blur-xl border-b border-slate-200 dark:border-mono-800">
-      <div class="max-w-7xl mx-auto grid grid-cols-2 gap-2">
-        <button id="poolModuleBtn" onclick="switchClubModule('pool')" class="module-tab active-tab rounded-2xl px-4 py-3 text-sm font-black flex items-center justify-center gap-2">
-          <i class="fa-solid fa-water"></i><span>إدارة المسبح</span>
-        </button>
-        <button id="partyModuleBtn" onclick="switchClubModule('party')" class="module-tab rounded-2xl px-4 py-3 text-sm font-black flex items-center justify-center gap-2">
-          <i class="fa-solid fa-champagne-glasses"></i><span>الحفلات والحجوزات</span><span id="partyNavCount" class="text-[10px] rounded-full px-2 py-0.5 bg-amber-400/20 text-amber-500">0</span>
-        </button>
+    <!-- Premium Club Menu / Module Switcher -->
+    <style id="premium-menu-styles">
+      #clubModuleNav{position:sticky;top:80px;z-index:25;width:100%;padding:10px clamp(8px,1.5vw,20px);background:rgba(241,245,249,.76);border-bottom:1px solid rgba(148,163,184,.18);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+      html.dark #clubModuleNav{background:rgba(2,6,23,.78);border-bottom-color:rgba(255,255,255,.07)}
+      #clubModuleNav .premium-menu-wrap{width:100%;max-width:1440px;margin:auto;display:flex;align-items:center;gap:12px}
+      #clubModuleNav .menu-brand-mini{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:0 10px;color:#64748b;font-size:10px;font-weight:900;letter-spacing:.12em}
+      html.dark #clubModuleNav .menu-brand-mini{color:#94a3b8}
+      #clubModuleNav .menu-brand-mini i{font-size:15px;color:#0ea5e9}
+      #clubModuleNav .menu-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;padding:5px;border-radius:22px;background:rgba(255,255,255,.72);border:1px solid rgba(148,163,184,.2);box-shadow:0 6px 24px rgba(15,23,42,.045)}
+      html.dark #clubModuleNav .menu-options{background:rgba(15,23,42,.68);border-color:rgba(148,163,184,.15);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+      #clubModuleNav .module-tab{position:relative;border:1px solid transparent;border-radius:17px;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:transparent;color:#64748b;transition:all .28s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+      #clubModuleNav .module-tab:hover{transform:translateY(-1px);background:rgba(14,165,233,.06);color:#0369a1}
+      html.dark #clubModuleNav .module-tab{color:#9ca3af}
+      html.dark #clubModuleNav .module-tab:hover{color:#7dd3fc;background:rgba(14,165,233,.08)}
+      #clubModuleNav .module-tab.active-tab{color:#fff;border-color:rgba(255,255,255,.18);background:linear-gradient(115deg,#075985,#0ea5e9 55%,#38bdf8);box-shadow:0 9px 24px rgba(14,165,233,.24),inset 0 1px 0 rgba(255,255,255,.24)}
+      #clubModuleNav #partyModuleBtn.active-tab{background:linear-gradient(115deg,#92400e,#d97706 55%,#fbbf24);box-shadow:0 9px 24px rgba(217,119,6,.24),inset 0 1px 0 rgba(255,255,255,.25)}
+      #clubModuleNav .menu-icon-box{width:32px;height:32px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15px;background:rgba(14,165,233,.1);color:#0284c7;transition:.25s}
+      #clubModuleNav #partyModuleBtn .menu-icon-box{background:rgba(217,119,6,.1);color:#d97706}
+      #clubModuleNav .active-tab .menu-icon-box{background:rgba(255,255,255,.19);color:white;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+      #clubModuleNav .menu-copy{text-align:right;line-height:1.12}
+      #clubModuleNav .menu-copy strong{display:block;font-size:13px;font-weight:900;letter-spacing:-.02em}
+      #clubModuleNav .menu-copy small{display:block;font-size:9px;font-weight:700;opacity:.72;margin-top:4px;letter-spacing:.04em}
+      #clubModuleNav .menu-live-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.12);margin-inline-start:2px}
+      #clubModuleNav #partyNavCount{margin-inline-start:auto;font-size:10px;font-weight:900;border-radius:10px;padding:4px 8px;background:rgba(255,255,255,.18);color:inherit;min-width:24px;text-align:center;border:1px solid rgba(255,255,255,.15)}
+      @media(max-width:640px){#clubModuleNav{top:80px;padding:7px 6px}#clubModuleNav .premium-menu-wrap{gap:0}#clubModuleNav .menu-brand-mini{display:none}#clubModuleNav .menu-options{gap:5px;padding:4px;border-radius:17px}#clubModuleNav .module-tab{padding:8px 5px;min-height:48px;gap:6px;border-radius:13px}#clubModuleNav .menu-icon-box{width:28px;height:28px;border-radius:9px;font-size:13px}#clubModuleNav .menu-copy strong{font-size:11px}#clubModuleNav .menu-copy small{font-size:8px;margin-top:3px}#clubModuleNav #partyNavCount{padding:3px 6px;min-width:20px}}
+    </style>
+    <nav id="clubModuleNav" aria-label="قائمة أقسام النادي">
+      <div class="premium-menu-wrap">
+        <div class="menu-brand-mini"><i class="fa-solid fa-layer-group"></i><span>CLUB<br>MENU</span></div>
+        <div class="menu-options">
+          <button id="poolModuleBtn" onclick="switchClubModule('pool')" class="module-tab active-tab" aria-label="إدارة المسبح">
+            <span class="menu-icon-box"><i class="fa-solid fa-water"></i></span>
+            <span class="menu-copy"><strong>إدارة المسبح</strong><small>POOL MANAGEMENT</small></span>
+            <span class="menu-live-dot" title="القسم الرئيسي"></span>
+          </button>
+          <button id="partyModuleBtn" onclick="switchClubModule('party')" class="module-tab" aria-label="الحفلات والحجوزات">
+            <span class="menu-icon-box"><i class="fa-solid fa-champagne-glasses"></i></span>
+            <span class="menu-copy"><strong>الحفلات والحجوزات</strong><small>EVENTS & BOOKINGS</small></span>
+            <span id="partyNavCount">0</span>
+          </button>
+        </div>
       </div>
     </nav>
 
@@ -551,7 +623,7 @@
     </main>
 
 
-    <main id="partyModule" class="hidden flex-1 w-full min-w-0 px-2 sm:px-3 py-2 space-y-3 max-w-none mx-0">
+    <main id="partyModule" class="hidden flex-1 w-full min-w-0 px-0 py-2 space-y-3 max-w-none mx-0">
       <section class="party-panel rounded-2xl p-3 sm:p-5 text-white relative overflow-hidden">
         <div class="absolute -left-16 -top-20 w-64 h-64 rounded-full bg-amber-400/10 blur-3xl"></div>
         <div class="relative flex flex-col lg:flex-row lg:items-end justify-between gap-5">
@@ -702,7 +774,7 @@
                     <i class="fa-solid fa-gem"></i>
                 </div>
                 <div>
-                    <h3 class="text-lg font-black text-mono-950 dark:text-white">تفاصيل باقة الخدمات والتطوير (180$)</h3>
+                    <h3 class="text-lg font-black text-mono-950 dark:text-white">حزمة خدمات وكلاء النظام (180$)</h3>
                     <p class="text-xs text-gold-600 dark:text-gold-400 font-bold">الحزمة الإدارية والتسويقية لمنتجع Iaat Country Club</p>
                 </div>
             </div>
@@ -1133,11 +1205,16 @@
             document.documentElement.classList.toggle('dark');
             const isDark = document.documentElement.classList.contains('dark');
             localStorage.setItem('iaat_theme_dark', isDark ? 'true' : 'false');
+            updateThemeButtonTitle();
         }
-
-        if (localStorage.getItem('iaat_theme_dark') === 'false') {
-            document.documentElement.classList.remove('dark');
+        function updateThemeButtonTitle(){
+            const btn=document.querySelector('button[onclick="toggleDarkMode()"]');
+            if(btn) btn.title=document.documentElement.classList.contains('dark')?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع الداكن';
         }
+        // Default is light (same visual family as Pool module); respect the user's saved choice.
+        if (localStorage.getItem('iaat_theme_dark') === 'true') document.documentElement.classList.add('dark');
+        else document.documentElement.classList.remove('dark');
+        updateThemeButtonTitle();
 
         function openSubscriptionDetailsModal() {
             playSound('click');
@@ -1370,7 +1447,8 @@
                     sessionStorage.setItem('iaat_logged_user', userName);
                     sessionStorage.setItem('iaat_pass_code', passVal);
                     
-                    document.getElementById('currentUserBadge').textContent = `المستخدم: ${userName}`;
+                    const sideUser = document.getElementById('sideMenuUserName');
+                    if (sideUser) sideUser.textContent = userName;
                     window.applyPartyPermissions?.();
                     
                     if (userName === "Sandra") {
@@ -1420,7 +1498,8 @@
             document.getElementById('lockScreen').classList.add('hidden');
             const savedUser = sessionStorage.getItem('iaat_logged_user') || 'مستخدم عام';
             const passCode = sessionStorage.getItem('iaat_pass_code');
-            document.getElementById('currentUserBadge').textContent = `المستخدم: ${savedUser}`;
+            const sideUser = document.getElementById('sideMenuUserName');
+            if (sideUser) sideUser.textContent = savedUser;
             window.applyPartyPermissions?.();
             
             if (passCode === "sa123") {
@@ -1495,13 +1574,17 @@
             const badge = document.getElementById('serverStatusBadge');
             const dot = document.getElementById('statusDot');
             const text = document.getElementById('statusText');
-            text.textContent = message;
+            if (text) text.textContent = message;
+            const menuStatus = document.getElementById('menuServerStatusText');
+            const menuDot = document.getElementById('menuServerStatusDot');
+            if (menuStatus) menuStatus.textContent = message;
+            if (menuDot) menuDot.className = 'server-card-dot ' + (isConnected ? 'connected' : 'disconnected');
             if (isConnected) {
-                badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
-                dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500";
+                if (badge) badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
+                if (dot) dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500";
             } else {
-                badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800";
-                dot.className = "w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse";
+                if (badge) badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800";
+                if (dot) dot.className = "w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse";
             }
         }
 
@@ -2425,18 +2508,6 @@
             showToast('تم تصدير سجل الحجوزات','success');
         };
 
-            // Lightweight system-wide Arabic/English switch. Persist preference locally.
-        window.toggleClubLanguage=function(){
-          const next=document.documentElement.lang==='ar'?'en':'ar';document.documentElement.lang=next;document.documentElement.dir=next==='ar'?'rtl':'ltr';localStorage.setItem('iaatClubLang',next);
-          const map={
-            'إدارة المسبح':'Pool Management','الحفلات والحجوزات':'Events & Reservations','إدارة الحفلات والحجوزات':'Events & Reservations','إعداد الحفلة':'Event Setup','اسم الحفلة / المناسبة':'Event / Party Name','تاريخ الحفلة':'Event Date','وقت البداية':'Start Time','سعر البطاقة ($)':'Ticket Price ($)','العدد الأقصى':'Capacity','تفاصيل إضافية':'Additional Details','حفظ / تحديث بيانات الحفلة':'Save / Update Event','بطاقة المناسبة':'Event Details','لا توجد حفلة':'No Event','تسجيل حجز جديد':'New Booking','اسم صاحب الحجز':'Booking Name','رقم الهاتف':'Phone Number','عدد الأشخاص':'Guests','المبلغ المقبوض ($)':'Amount Paid ($)','ملاحظات':'Notes','تأكيد وإضافة الحجز':'Confirm Booking','سجل الحجوزات':'Booking List','بحث بالاسم أو الهاتف...':'Search name or phone...','إجمالي الحجوزات':'Total Bookings','عدد الأشخاص':'Guests','المبالغ المقبوضة':'Collected','المبالغ المتبقية':'Outstanding','حذف الحفلة':'Delete Event','حذف نهائي':'Delete permanently','تعديل الحجز':'Edit Booking','إلغاء الحجز':'Cancel Booking','تصدير':'Export','رجوع':'Back','تأكيد':'Confirm','إلغاء':'Cancel','حفظ التعديل':'Save Changes','إلغاء الحجز':'Cancel Booking','الحالة':'Status','الإجراءات':'Actions','الاسم / الهاتف':'Name / Phone','الأشخاص':'Guests','الإجمالي':'Total','المدفوع':'Paid','المتبقي':'Balance','مدفوع':'Paid','ملغى':'Cancelled','مؤكد':'Confirmed','عربون / متبقي':'Deposit / Balance','الحجز المؤكد يخصم عدد الأشخاص من السعة المتاحة. يمكن تعديل حالة الدفع أو إلغاء الحجز من الإجراءات.':'Confirmed bookings deduct guests from available capacity. Payment status can be updated or bookings cancelled from Actions.'};
-          const reverse=Object.fromEntries(Object.entries(map).map(([a,b])=>[b,a]));const dict=next==='en'?map:reverse;
-          const roots=[document.getElementById('partyModule'),document.getElementById('poolModuleBtn'),document.getElementById('partyModuleBtn')];
-          roots.forEach(root=>{if(!root)return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const raw=node.nodeValue.trim();if(dict[raw])node.nodeValue=node.nodeValue.replace(raw,dict[raw]);}});
-          document.querySelectorAll('#partyModule input').forEach(el=>{const t=el.placeholder;if(dict[t])el.placeholder=dict[t];});
-          const langBtn=document.querySelector('button[onclick="toggleClubLanguage()"]');if(langBtn)langBtn.innerHTML=next==='en'?'<i class="fa-solid fa-language"></i><span class="ml-1">EN / AR</span>':'<i class="fa-solid fa-language"></i><span class="ml-1">AR / EN</span>';
-        };
-        if(localStorage.getItem('iaatClubLang')==='en'){window.toggleClubLanguage();}
 </script>
 </body>
 </html>
