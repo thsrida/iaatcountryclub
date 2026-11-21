@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Iaat Country Club | نظام إدارة المسبح الشتوي</title>
+    <title>Iaat Country Club | Club OS 5.0 — Pool & Events</title>
     
     <!-- Google Fonts (Tajawal & Fira Code) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -168,8 +168,22 @@
             50% { opacity: 0; }
         }
     </style>
+
+<style>
+.module-tab{background:rgba(148,163,184,.12);color:#94a3b8;border:1px solid rgba(148,163,184,.18);transition:.2s}
+.module-tab.active-tab{background:linear-gradient(120deg,#a16207,#eab308);color:#111827;border-color:#facc15;box-shadow:0 8px 24px #eab30830}
+.party-panel{background:linear-gradient(145deg,rgba(15,23,42,.97),rgba(30,41,59,.94));border:1px solid rgba(234,179,8,.22);box-shadow:0 22px 60px rgba(2,6,23,.18)}
+.party-input{width:100%;background:rgba(2,6,23,.55);border:1px solid rgba(148,163,184,.25);border-radius:13px;padding:11px 13px;color:#f8fafc;outline:none}
+.party-input:focus{border-color:#eab308;box-shadow:0 0 0 3px #eab30820}
+.party-label{display:block;font-size:11px;font-weight:800;color:#cbd5e1;margin:0 0 6px}
+.party-stat{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:15px}
+.party-action{border-radius:12px;padding:9px 13px;font-size:12px;font-weight:900;transition:.2s}
+.party-action:disabled{opacity:.45;cursor:not-allowed}
+@media print{#clubModuleNav,header,footer,.no-print{display:none!important}.party-panel{background:white!important;color:black!important}}
+</style>
+
 </head>
-<body class="bg-slate-100 dark:bg-mono-950 text-mono-900 dark:text-mono-50 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300">
+<body class="bg-slate-100 dark:bg-mono-950 text-mono-900 dark:text-mono-50 font-sans min-h-screen w-full flex flex-col antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300">
 
     <!-- SYSTEM EXPIRATION WARNING HEADER BAR -->
     <div id="systemPayReminderBar" class="hidden bg-gradient-to-r from-amber-600 via-rose-600 to-amber-600 text-white px-4 py-2 text-center text-xs font-bold flex items-center justify-between shadow-md flex-wrap gap-2">
@@ -192,7 +206,7 @@
                     <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
                     <span class="text-xs font-mono text-slate-400 font-bold mr-2">Iaat OS Core Sync [Terminal Engine]</span>
                 </div>
-                <span class="text-[10px] bg-sky-500/10 text-sky-400 px-2 py-0.5 rounded border border-sky-500/20 font-mono">v4.2.0 Luxury</span>
+                <span class="text-[10px] bg-sky-500/10 text-sky-400 px-2 py-0.5 rounded border border-sky-500/20 font-mono">v5.0.0 Grand Edition</span>
             </div>
             <div id="cmdTerminalLogs" class="p-5 h-80 overflow-y-auto text-xs space-y-2 dir-ltr text-left font-mono">
                 <div class="text-slate-500">// Initiating System Refresh & Data Synchronization Process...</div>
@@ -338,6 +352,7 @@
                     <span class="hidden md:inline">باقة 180$</span>
                 </button>
 
+                <button onclick="toggleClubLanguage()" class="p-2.5 sm:px-3 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-xl text-xs font-black transition border border-indigo-200 dark:border-indigo-800" title="العربية / English"><i class="fa-solid fa-language"></i><span class="ml-1">AR / EN</span></button>
                 <button onclick="toggleDarkMode()" class="p-2.5 bg-slate-100 dark:bg-mono-800 hover:bg-slate-200 dark:hover:bg-mono-700 text-mono-800 dark:text-amber-400 rounded-xl text-xs font-bold transition border border-slate-200 dark:border-mono-700" title="تبديل الوضع الليلي">
                     <i class="fa-solid fa-moon dark:hidden"></i>
                     <i class="fa-solid fa-sun hidden dark:inline"></i>
@@ -369,8 +384,21 @@
         </div>
     </header>
 
+    <!-- Club OS Module Navigation -->
+
+    <nav id="clubModuleNav" class="sticky top-20 z-20 w-full px-2 sm:px-3 py-2 bg-slate-100/90 dark:bg-mono-950/90 backdrop-blur-xl border-b border-slate-200 dark:border-mono-800">
+      <div class="max-w-7xl mx-auto grid grid-cols-2 gap-2">
+        <button id="poolModuleBtn" onclick="switchClubModule('pool')" class="module-tab active-tab rounded-2xl px-4 py-3 text-sm font-black flex items-center justify-center gap-2">
+          <i class="fa-solid fa-water"></i><span>إدارة المسبح</span>
+        </button>
+        <button id="partyModuleBtn" onclick="switchClubModule('party')" class="module-tab rounded-2xl px-4 py-3 text-sm font-black flex items-center justify-center gap-2">
+          <i class="fa-solid fa-champagne-glasses"></i><span>الحفلات والحجوزات</span><span id="partyNavCount" class="text-[10px] rounded-full px-2 py-0.5 bg-amber-400/20 text-amber-500">0</span>
+        </button>
+      </div>
+    </nav>
+
     <!-- Main Content Container -->
-    <main class="flex-1 w-full px-3 sm:px-4 py-4 space-y-4 max-w-full mx-auto">
+    <main id="poolModule" class="flex-1 w-full px-3 sm:px-4 py-4 space-y-4 max-w-full mx-auto">
 
         <!-- Expiration Alert Banner -->
         <div id="expiringAlertBanner" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-center justify-between gap-3 text-amber-800 dark:text-amber-300">
@@ -521,6 +549,128 @@
         </div>
 
     </main>
+
+
+    <main id="partyModule" class="hidden flex-1 w-full min-w-0 px-2 sm:px-3 py-2 space-y-3 max-w-none mx-0">
+      <section class="party-panel rounded-2xl p-3 sm:p-5 text-white relative overflow-hidden">
+        <div class="absolute -left-16 -top-20 w-64 h-64 rounded-full bg-amber-400/10 blur-3xl"></div>
+        <div class="relative flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div>
+            <div class="inline-flex items-center gap-2 text-[10px] font-black tracking-[.22em] text-amber-300 bg-amber-300/10 border border-amber-300/20 px-3 py-1.5 rounded-full mb-3"><i class="fa-solid fa-crown"></i> GRAND EVENT EXPERIENCE</div>
+            <h2 class="text-3xl sm:text-4xl font-black">إدارة الحفلات والحجوزات</h2>
+            <p class="text-sm text-slate-300 mt-2 max-w-2xl">كل تفاصيل مناسبات النادي في مكان واحد — إعداد الحفلة، ضبط السعة، تسجيل الحجوزات، متابعة الدفعات وإدارة الحضور.</p>
+          </div>
+          <div class="text-left">
+            <div class="text-[10px] text-slate-400 font-bold">CLUB EVENTS • LIVE CONTROL</div>
+            <div class="text-2xl font-black text-amber-300" id="partyTodayLabel">—</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-2 xl:grid-cols-4 gap-2">
+        <div class="party-stat"><div class="text-[11px] text-slate-400 font-bold">إجمالي الحجوزات</div><div id="partyStatBookings" class="text-3xl font-black text-white mt-2">0</div></div>
+        <div class="party-stat"><div class="text-[11px] text-slate-400 font-bold">عدد الأشخاص</div><div id="partyStatGuests" class="text-3xl font-black text-sky-400 mt-2">0</div></div>
+        <div class="party-stat"><div class="text-[11px] text-slate-400 font-bold">المبالغ المقبوضة</div><div id="partyStatPaid" class="text-3xl font-black text-emerald-400 mt-2">$0</div></div>
+        <div class="party-stat"><div class="text-[11px] text-slate-400 font-bold">المبالغ المتبقية</div><div id="partyStatDue" class="text-3xl font-black text-amber-300 mt-2">$0</div></div>
+      </section>
+
+      <section class="grid grid-cols-1 xl:grid-cols-5 gap-2">
+        <div class="xl:col-span-2 party-panel rounded-3xl p-5 text-white">
+          <div class="flex items-center justify-between mb-4">
+            <div><div class="text-[10px] text-amber-300 font-black tracking-widest">EVENT SETUP</div><h3 class="text-lg font-black mt-1">إعداد الحفلة</h3></div>
+            <div class="w-11 h-11 rounded-2xl bg-amber-400/10 text-amber-300 flex items-center justify-center text-xl"><i class="fa-solid fa-calendar-star"></i></div>
+          </div>
+          <form id="partyEventForm" class="space-y-3">
+            <div><label class="party-label">اسم الحفلة / المناسبة</label><input id="eventName" class="party-input" required placeholder="مثال: New Year Celebration"></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="party-label">تاريخ الحفلة</label><input id="eventDate" type="date" class="party-input" required></div>
+              <div><label class="party-label">وقت البداية</label><input id="eventTime" type="time" class="party-input" value="20:00" required></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="party-label">سعر البطاقة ($)</label><input id="eventPrice" type="number" min="0" step="0.01" class="party-input" value="0" required></div>
+              <div><label class="party-label">العدد الأقصى</label><input id="eventCapacity" type="number" min="1" class="party-input" value="100" required></div>
+            </div>
+            <div><label class="party-label">تفاصيل إضافية</label><textarea id="eventDescription" rows="2" class="party-input" placeholder="ملاحظات أو شروط الحجز..."></textarea></div>
+            <button id="saveEventBtn" class="w-full party-action bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 py-3"><i class="fa-solid fa-floppy-disk ml-1"></i> حفظ / تحديث بيانات الحفلة</button>
+            <p id="partyPermissionNote" class="text-[10px] text-slate-400 leading-relaxed">إدارة إعدادات الحفلة متاحة لساندرا فقط. الموظفون يسجلون حجوزاتهم ويتابعونها.</p>
+          </form>
+        </div>
+
+        <div class="xl:col-span-3 space-y-4">
+          <div class="party-panel rounded-3xl p-5 text-white">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div><div class="text-[10px] text-sky-300 font-black tracking-widest">CURRENT EVENT</div><h3 class="text-lg font-black mt-1">بطاقة المناسبة</h3></div>
+              <div class="flex items-center gap-2"><span id="eventStatusBadge" class="text-[10px] px-3 py-1 rounded-full bg-slate-700 text-slate-300 font-black">لا توجد حفلة</span><button id="deleteEventBtn" type="button" onclick="deletePartyEvent()" class="hidden party-action bg-rose-500/15 text-rose-300 border border-rose-400/20">حذف الحفلة <i class="fa-solid fa-trash mr-1"></i></button></div>
+            </div>
+            <div class="rounded-2xl p-4 bg-gradient-to-br from-slate-800 to-slate-900 border border-white/10">
+              <div class="text-2xl font-black text-amber-300" id="eventDisplayName">لم يتم إعداد حفلة بعد</div>
+              <p class="text-xs text-slate-400 mt-2" id="eventDisplayDescription">أدخل تفاصيل المناسبة واحفظها لبدء استقبال الحجوزات.</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+                <div><div class="text-[10px] text-slate-500">التاريخ</div><div id="eventDisplayDate" class="text-sm font-black mt-1">—</div></div>
+                <div><div class="text-[10px] text-slate-500">الوقت</div><div id="eventDisplayTime" class="text-sm font-black mt-1">—</div></div>
+                <div><div class="text-[10px] text-slate-500">سعر البطاقة</div><div id="eventDisplayPrice" class="text-sm font-black mt-1">$0</div></div>
+                <div><div class="text-[10px] text-slate-500">المقاعد المتبقية</div><div id="eventDisplayRemaining" class="text-sm font-black text-emerald-400 mt-1">—</div></div>
+              </div>
+              <div class="mt-4 h-2 bg-slate-700 rounded-full overflow-hidden"><div id="eventCapacityBar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 rounded-full" style="width:0%"></div></div>
+              <div id="eventCapacityText" class="text-[10px] text-slate-400 mt-2">لم تبدأ الحجوزات بعد</div>
+            </div>
+          </div>
+
+          <div class="party-panel rounded-3xl p-5 text-white">
+            <div class="flex items-center justify-between mb-4">
+              <div><div class="text-[10px] text-emerald-300 font-black tracking-widest">NEW RESERVATION</div><h3 class="text-lg font-black mt-1">تسجيل حجز جديد</h3></div>
+              <i class="fa-solid fa-ticket text-2xl text-emerald-300"></i>
+            </div>
+            <form id="partyBookingForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="party-label">اسم صاحب الحجز</label><input id="bookingName" class="party-input" required placeholder="الاسم الكامل"></div>
+              <div><label class="party-label">رقم الهاتف</label><input id="bookingPhone" class="party-input" required type="tel" placeholder="03 / 70 / 76..."></div>
+              <div><label class="party-label">عدد الأشخاص</label><input id="bookingGuests" class="party-input" type="number" min="1" value="1" required></div>
+              <div><label class="party-label">المبلغ المقبوض ($)</label><input id="bookingPaid" class="party-input" type="number" min="0" step="0.01" value="0" required></div>
+              <div class="sm:col-span-2"><label class="party-label">ملاحظات</label><input id="bookingNotes" class="party-input" placeholder="اختياري"></div>
+              <div class="sm:col-span-2"><button id="addBookingBtn" class="w-full party-action bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 py-3"><i class="fa-solid fa-plus ml-1"></i> تأكيد وإضافة الحجز</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="party-panel rounded-3xl p-5 text-white">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div><div class="text-[10px] text-amber-300 font-black tracking-widest">GUEST LIST</div><h3 class="text-lg font-black mt-1">سجل الحجوزات</h3></div>
+          <div class="flex gap-2">
+            <input id="bookingSearch" class="party-input !w-auto min-w-0" placeholder="بحث بالاسم أو الهاتف..." oninput="renderPartyBookings()">
+            <button id="exportPartyBookingsBtn" onclick="exportPartyBookings()" class="party-action bg-slate-700 hover:bg-slate-600 text-white whitespace-nowrap"><i class="fa-solid fa-file-export ml-1"></i> تصدير</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-xs min-w-[720px]">
+            <thead class="text-slate-400 border-b border-white/10"><tr><th class="p-3">الاسم / الهاتف</th><th class="p-3">الأشخاص</th><th class="p-3">الإجمالي</th><th class="p-3">المدفوع</th><th class="p-3">المتبقي</th><th class="p-3">الحالة</th><th class="p-3">الإجراءات</th></tr></thead>
+            <tbody id="partyBookingsBody" class="divide-y divide-white/10"><tr><td colspan="7" class="p-6 text-center text-slate-400">جاري تحميل الحجوزات...</td></tr></tbody>
+          </table>
+        </div>
+        <p class="text-[10px] text-slate-500 mt-3">الحجز المؤكد يخصم عدد الأشخاص من السعة المتاحة. يمكن تعديل حالة الدفع أو إلغاء الحجز من الإجراءات.</p>
+      </section>
+    </main>
+
+    <!-- Party management popups -->
+    <div id="partyConfirmModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+      <div class="party-panel text-white rounded-3xl p-6 w-full max-w-md border border-rose-400/25 shadow-2xl">
+        <div class="flex items-center gap-3 mb-4"><div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-300 flex items-center justify-center text-xl"><i class="fa-solid fa-shield-halved"></i></div><div><h3 id="partyConfirmTitle" class="text-lg font-black">تأكيد الإجراء</h3><p class="text-xs text-slate-400">Confirmation required</p></div></div>
+        <p id="partyConfirmMessage" class="text-sm leading-7 text-slate-300"></p>
+        <div class="flex gap-2 mt-6"><button id="partyConfirmCancel" class="party-action flex-1 bg-slate-700 text-white">رجوع</button><button id="partyConfirmAccept" class="party-action flex-1 bg-rose-500 text-white">تأكيد</button></div>
+      </div>
+    </div>
+    <div id="partyEditBookingModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 overflow-y-auto">
+      <div class="party-panel text-white rounded-3xl p-5 sm:p-6 w-full max-w-xl border border-sky-400/25 shadow-2xl my-auto">
+        <div class="flex items-center justify-between mb-4"><div><div class="text-[10px] text-sky-300 font-black tracking-widest">BOOKING EDIT</div><h3 id="partyEditHeading" class="text-xl font-black mt-1">تعديل الحجز</h3></div><button type="button" onclick="closePartyEditBooking()" class="w-9 h-9 rounded-xl bg-slate-700 text-white"><i class="fa-solid fa-xmark"></i></button></div>
+        <form id="partyEditBookingForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="party-label">اسم صاحب الحجز</label><input id="partyEditName" class="party-input" required></div><div><label class="party-label">رقم الهاتف</label><input id="partyEditPhone" type="tel" class="party-input" required></div>
+          <div><label class="party-label">عدد الأشخاص</label><input id="partyEditGuests" type="number" min="1" class="party-input" required></div><div><label class="party-label">المبلغ المقبوض ($)</label><input id="partyEditPaid" type="number" min="0" step="0.01" class="party-input" required></div>
+          <div class="sm:col-span-2"><label class="party-label">ملاحظات</label><input id="partyEditNotes" class="party-input"></div><div class="sm:col-span-2"><p id="partyEditTotalHint" class="text-xs text-amber-300"></p></div>
+          <div class="sm:col-span-2 flex gap-2 pt-1"><button type="button" onclick="closePartyEditBooking()" class="party-action flex-1 bg-slate-700 text-white">إلغاء</button><button type="submit" class="party-action flex-1 bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950"><i class="fa-solid fa-floppy-disk ml-1"></i> حفظ التعديل</button></div>
+        </form>
+      </div>
+    </div>
+
 
     <!-- Professional Footer -->
     <footer class="mt-auto bg-white dark:bg-mono-900 border-t border-slate-200 dark:border-mono-800 py-5 px-4 text-center text-xs text-mono-500 dark:text-mono-400 space-y-2 transition-colors w-full">
@@ -870,6 +1020,26 @@
         window.getDoc = getDoc;
         window.onSnapshot = onSnapshot;
 
+
+        // Iaat Club OS 5.0 — Events & Party Reservations (same Firestore project)
+        window.initPartyFirebase = function () {
+            window.onSnapshot(window.doc(window.db, "club_events", "current"), (snap) => {
+                window.currentPartyEvent = snap.exists() ? { id: snap.id, ...snap.data() } : null;
+                window.renderPartyEvent?.();
+            }, (err) => console.error("Event config listener:", err));
+
+            window.onSnapshot(window.collection(window.db, "party_bookings"), (snap) => {
+                window.partyBookings = [];
+                snap.forEach(d => window.partyBookings.push({ id: d.id, ...d.data() }));
+                window.renderPartyBookings?.();
+            }, (err) => {
+                console.error("Party bookings listener:", err);
+                window.showToast?.("تعذر تحميل الحجوزات من قاعدة البيانات", "error");
+            });
+        };
+        window.initPartyFirebase();
+        window.applyPartyPermissions?.();
+
         initFirebaseListeners();
         initSystemLicenseListener();
     </script>
@@ -1201,6 +1371,7 @@
                     sessionStorage.setItem('iaat_pass_code', passVal);
                     
                     document.getElementById('currentUserBadge').textContent = `المستخدم: ${userName}`;
+                    window.applyPartyPermissions?.();
                     
                     if (userName === "Sandra") {
                         document.getElementById('exportExcelBtn').classList.remove('hidden');
@@ -1250,6 +1421,7 @@
             const savedUser = sessionStorage.getItem('iaat_logged_user') || 'مستخدم عام';
             const passCode = sessionStorage.getItem('iaat_pass_code');
             document.getElementById('currentUserBadge').textContent = `المستخدم: ${savedUser}`;
+            window.applyPartyPermissions?.();
             
             if (passCode === "sa123") {
                 document.getElementById('exportExcelBtn').classList.remove('hidden');
@@ -1996,6 +2168,275 @@
                 showToast("حدث خطأ أثناء تصفية البيانات", "error");
             }
         };
-    </script>
+
+        // ===== CLUB OS 5.0: PARTY / EVENT MANAGEMENT =====
+        window.currentPartyEvent = null;
+        window.partyBookings = [];
+        window.switchClubModule = function(module) {
+            const pool = document.getElementById('poolModule');
+            const party = document.getElementById('partyModule');
+            const poolBtn = document.getElementById('poolModuleBtn');
+            const partyBtn = document.getElementById('partyModuleBtn');
+            const isParty = module === 'party';
+            pool.classList.toggle('hidden', isParty);
+            party.classList.toggle('hidden', !isParty);
+            poolBtn.classList.toggle('active-tab', !isParty);
+            partyBtn.classList.toggle('active-tab', isParty);
+            window.scrollTo({top:0, behavior:'smooth'});
+            if (isParty) { renderPartyEvent(); renderPartyBookings(); }
+        };
+
+        const partyMoney = n => '$' + (Number(n || 0)).toLocaleString('en-US',{maximumFractionDigits:2});
+        const partyDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('ar-LB',{year:'numeric',month:'short',day:'numeric'}) : '—';
+        const partyEscape = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+        window.renderPartyEvent = function() {
+            const e = window.currentPartyEvent;
+            const b = window.partyBookings || [];
+            const seats = b.filter(x => x.status !== 'cancelled').reduce((n,x)=>n+Number(x.guests||0),0);
+            const cap = Number(e?.capacity || 0);
+            const remaining = Math.max(0,cap-seats);
+            const pct = cap ? Math.min(100,seats/cap*100) : 0;
+            document.getElementById('eventDisplayName').textContent = e?.name || 'لم يتم إعداد حفلة بعد';
+            document.getElementById('eventDisplayDescription').textContent = e?.description || 'أدخل تفاصيل المناسبة واحفظها لبدء استقبال الحجوزات.';
+            document.getElementById('eventDisplayDate').textContent = partyDate(e?.date);
+            document.getElementById('eventDisplayTime').textContent = e?.time || '—';
+            document.getElementById('eventDisplayPrice').textContent = partyMoney(e?.price);
+            document.getElementById('eventDisplayRemaining').textContent = e ? `${remaining} / ${cap}` : '—';
+            document.getElementById('eventCapacityBar').style.width = pct+'%';
+            document.getElementById('eventCapacityText').textContent = e ? `تم حجز ${seats} من أصل ${cap} مقعد (${Math.round(pct)}%)` : 'لم تبدأ الحجوزات بعد';
+            document.getElementById('eventStatusBadge').textContent = e ? (remaining ? 'الحجز متاح' : 'اكتملت السعة') : 'لا توجد حفلة';
+            document.getElementById('deleteEventBtn').classList.toggle('hidden', !partyIsAdmin() || !e);
+            document.getElementById('eventStatusBadge').className = 'text-[10px] px-3 py-1 rounded-full font-black ' + (e && remaining ? 'bg-emerald-400/15 text-emerald-300' : 'bg-amber-400/15 text-amber-300');
+            document.getElementById('partyNavCount').textContent = b.filter(x=>x.status!=='cancelled').length;
+            if (e && !document.getElementById('eventName').value) {
+                document.getElementById('eventName').value = e.name || '';
+                document.getElementById('eventDate').value = e.date || '';
+                document.getElementById('eventTime').value = e.time || '20:00';
+                document.getElementById('eventPrice').value = e.price ?? 0;
+                document.getElementById('eventCapacity').value = e.capacity || 100;
+                document.getElementById('eventDescription').value = e.description || '';
+            }
+        };
+
+        const partyUser = () => sessionStorage.getItem('iaat_logged_user') || '';
+        const partyIsAdmin = () => partyUser() === 'Sandra';
+        const partyCanManageBooking = item => partyIsAdmin() || (item.createdBy && item.createdBy === partyUser());
+        const partyCanCreate = () => ['Sandra','Lekaa','Mohammad'].includes(partyUser());
+
+        window.applyPartyPermissions = function() {
+            const admin = partyIsAdmin();
+            const form = document.getElementById('partyEventForm');
+            form.querySelectorAll('input,textarea,button').forEach(el => el.disabled = !admin);
+            document.getElementById('deleteEventBtn').classList.toggle('hidden', !admin || !window.currentPartyEvent);
+            document.getElementById('partyPermissionNote').textContent = admin
+              ? 'صلاحية كاملة: إنشاء وتعديل وحذف الحفلات وإدارة جميع الحجوزات.'
+              : 'صلاحيات محدودة: يمكنك تسجيل الحجوزات وتعديل أو إلغاء حجوزاتك فقط. إعدادات الحفلة والحذف العام للمدير فقط.';
+            document.getElementById('exportPartyBookingsBtn')?.classList.toggle('hidden', !admin);
+            document.getElementById('partyBookingForm').querySelectorAll('input,button').forEach(el => el.disabled = !partyCanCreate());
+        };
+
+        window.renderPartyBookings = function() {
+            const bookings = window.partyBookings || [];
+            const q = (document.getElementById('bookingSearch')?.value || '').trim().toLowerCase();
+            const active = bookings.filter(x=>x.status!=='cancelled');
+            const guests = active.reduce((n,x)=>n+Number(x.guests||0),0);
+            const paid = active.reduce((n,x)=>n+Number(x.paid||0),0);
+            const due = active.reduce((n,x)=>n+Math.max(0,Number(x.total||0)-Number(x.paid||0)),0);
+            document.getElementById('partyStatBookings').textContent = active.length;
+            document.getElementById('partyStatGuests').textContent = guests;
+            document.getElementById('partyStatPaid').textContent = partyMoney(paid);
+            document.getElementById('partyStatDue').textContent = partyMoney(due);
+            const rows = bookings.filter(x => `${x.name||''} ${x.phone||''} ${x.bookingCode||''}`.toLowerCase().includes(q));
+            const body = document.getElementById('partyBookingsBody');
+            if (!rows.length) {
+                body.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-400">لا توجد حجوزات ${q?'مطابقة للبحث':'حتى الآن'}</td></tr>`;
+            } else {
+                body.innerHTML = rows.map(x => {
+                    const balance = Math.max(0,Number(x.total||0)-Number(x.paid||0));
+                    const cancelled = x.status === 'cancelled';
+                    const paidDone = balance <= 0 && !cancelled;
+                    const canManage = partyCanManageBooking(x);
+                    const canDelete = partyIsAdmin();
+                    const actions = cancelled ? (canDelete ? `<button onclick="deletePartyBooking('${x.id}')" class="party-action bg-rose-500/15 text-rose-300" title="حذف نهائي"><i class="fa-solid fa-trash"></i></button>` : '—') :
+                      `${canManage ? `<button onclick="editPartyBooking('${x.id}')" class="party-action bg-sky-500/15 text-sky-300" title="تعديل الحجز"><i class="fa-solid fa-pen"></i></button>` : ''}
+                       ${canManage && balance>0 ? `<button onclick="collectPartyBalance('${x.id}')" class="party-action bg-emerald-500/15 text-emerald-300" title="تسجيل تسديد المتبقي"><i class="fa-solid fa-check"></i></button>` : ''}
+                       ${canManage ? `<button onclick="cancelPartyBooking('${x.id}')" class="party-action bg-amber-500/15 text-amber-300" title="إلغاء الحجز"><i class="fa-solid fa-ban"></i></button>` : ''}
+                       ${canDelete ? `<button onclick="deletePartyBooking('${x.id}')" class="party-action bg-rose-500/15 text-rose-300" title="حذف نهائي"><i class="fa-solid fa-trash"></i></button>` : ''}`;
+                    return `<tr class="${cancelled?'opacity-45':''}">
+                      <td class="p-3"><div class="font-black text-white">${partyEscape(x.name)}</div><div class="text-[10px] text-slate-400 mt-1">${partyEscape(x.phone)}</div><div class="text-[9px] text-slate-500 mt-1">${partyEscape(x.bookingCode||'')} • ${partyEscape(x.createdBy||'')}</div></td>
+                      <td class="p-3 font-bold">${Number(x.guests||0)}</td><td class="p-3">${partyMoney(x.total)}</td><td class="p-3 text-emerald-300">${partyMoney(x.paid)}</td><td class="p-3 text-amber-300">${partyMoney(balance)}</td>
+                      <td class="p-3"><span class="rounded-full px-2 py-1 text-[10px] font-black ${cancelled?'bg-rose-400/15 text-rose-300':paidDone?'bg-emerald-400/15 text-emerald-300':'bg-amber-400/15 text-amber-300'}">${cancelled?'ملغى':paidDone?'مدفوع':'عربون / متبقي'}</span></td>
+                      <td class="p-3"><div class="flex gap-1">${actions}</div></td></tr>`;
+                }).join('');
+            }
+            window.renderPartyEvent?.();
+            window.applyPartyPermissions();
+        };
+
+        document.getElementById('partyTodayLabel').textContent = new Date().toLocaleDateString('ar-LB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+        document.getElementById('partyEventForm').addEventListener('submit', async function(ev) {
+            ev.preventDefault();
+            const logged = sessionStorage.getItem('iaat_logged_user') || '';
+            if (!logged) return showToast('سجّل الدخول أولاً', 'error');
+            if (logged !== 'Sandra') return showToast('إعداد وتعديل الحفلة متاح لساندرا فقط', 'error');
+            const capacity = Number(document.getElementById('eventCapacity').value);
+            const price = Number(document.getElementById('eventPrice').value);
+            if (capacity < 1 || price < 0) return showToast('تحقق من السعر والسعة', 'error');
+            const payload = {
+                name: document.getElementById('eventName').value.trim(),
+                date: document.getElementById('eventDate').value,
+                time: document.getElementById('eventTime').value,
+                price, capacity,
+                description: document.getElementById('eventDescription').value.trim(),
+                updatedAt: new Date().toISOString(),
+                updatedBy: logged
+            };
+            try {
+                await window.setDoc(window.doc(window.db,'club_events','current'),payload,{merge:true});
+                window.currentPartyEvent = payload;
+                showToast('تم حفظ بيانات الحفلة بنجاح','success');
+                renderPartyEvent();
+            } catch(err) { console.error(err); showToast('تعذر حفظ بيانات الحفلة','error'); }
+        });
+
+        document.getElementById('partyBookingForm').addEventListener('submit', async function(ev) {
+            ev.preventDefault();
+            const e = window.currentPartyEvent;
+            if (!partyCanCreate()) return showToast('ليس لديك صلاحية تسجيل الحجوزات','error');
+            if (!e) return showToast('يجب إعداد الحفلة وحفظها أولاً','error');
+            const name = document.getElementById('bookingName').value.trim();
+            const phone = document.getElementById('bookingPhone').value.trim();
+            const guests = Number(document.getElementById('bookingGuests').value);
+            const paid = Number(document.getElementById('bookingPaid').value);
+            const activeGuests = (window.partyBookings||[]).filter(x=>x.status!=='cancelled').reduce((n,x)=>n+Number(x.guests||0),0);
+            if (!name || !phone || !Number.isInteger(guests) || guests < 1) return showToast('أدخل الاسم والهاتف وعدد الأشخاص بشكل صحيح','error');
+            if (activeGuests + guests > Number(e.capacity)) return showToast(`السعة لا تكفي. المقاعد المتاحة: ${Math.max(0,e.capacity-activeGuests)}`,'error');
+            const total = Number(e.price||0)*guests;
+            if (paid < 0 || paid > total) return showToast(`المبلغ المقبوض يجب أن يكون بين 0 و ${partyMoney(total)}`,'error');
+            const code = 'IAAT-' + Date.now().toString().slice(-7);
+            try {
+                await window.addDoc(window.collection(window.db,'party_bookings'),{
+                    eventId:'current', eventName:e.name, name, phone, guests, paid, total,
+                    notes:document.getElementById('bookingNotes').value.trim(),
+                    status:'confirmed', bookingCode:code, createdAt:new Date().toISOString(),
+                    createdBy:sessionStorage.getItem('iaat_logged_user')||'unknown'
+                });
+                this.reset();
+                document.getElementById('bookingGuests').value = 1;
+                document.getElementById('bookingPaid').value = 0;
+                showToast(`تم تسجيل الحجز ${code}`,'success');
+            } catch(err) { console.error(err); showToast('تعذر تسجيل الحجز في قاعدة البيانات','error'); }
+        });
+
+        // Custom modal confirmation (Promise-based) instead of browser confirm/prompt.
+        window.partyAskConfirm = function(title, message, danger=true) {
+            return new Promise(resolve => {
+                const modal=document.getElementById('partyConfirmModal');
+                document.getElementById('partyConfirmTitle').textContent=title;
+                document.getElementById('partyConfirmMessage').textContent=message;
+                const accept=document.getElementById('partyConfirmAccept');
+                accept.className='party-action flex-1 '+(danger?'bg-rose-500 text-white':'bg-emerald-500 text-slate-950');
+                modal.classList.remove('hidden'); modal.classList.add('flex');
+                const finish=value=>{modal.classList.add('hidden');modal.classList.remove('flex');accept.removeEventListener('click',yes);document.getElementById('partyConfirmCancel').removeEventListener('click',no);resolve(value);};
+                const yes=()=>finish(true), no=()=>finish(false);
+                accept.addEventListener('click',yes,{once:true});document.getElementById('partyConfirmCancel').addEventListener('click',no,{once:true});
+            });
+        };
+        window.deletePartyEvent = async function() {
+            if (!partyIsAdmin()) return showToast('حذف الحفلة متاح لساندرا فقط','error');
+            if (!window.currentPartyEvent) return;
+            if (!await partyAskConfirm('تأكيد حذف الحفلة','حذف إعدادات الحفلة الحالية؟ الحجوزات السابقة ستبقى محفوظة.')) return;
+            try {
+                await window.deleteDoc(window.doc(window.db,'club_events','current'));
+                window.currentPartyEvent = null;
+                document.getElementById('partyEventForm').reset();
+                document.getElementById('eventPrice').value = 0;
+                document.getElementById('eventCapacity').value = 100;
+                document.getElementById('eventTime').value = '20:00';
+                renderPartyEvent(); applyPartyPermissions();
+                showToast('تم حذف الحفلة','success');
+            } catch(err) { console.error(err); showToast('تعذر حذف الحفلة','error'); }
+        };
+
+        let partyEditingBookingId = null;
+        window.closePartyEditBooking = function(){partyEditingBookingId=null;document.getElementById('partyEditBookingModal').classList.add('hidden');document.getElementById('partyEditBookingModal').classList.remove('flex');};
+        window.editPartyBooking = function(id) {
+            const item=(window.partyBookings||[]).find(x=>x.id===id);
+            if(!item||!partyCanManageBooking(item)) return showToast('لا يمكنك تعديل حجز موظف آخر','error');
+            partyEditingBookingId=id;
+            document.getElementById('partyEditName').value=item.name||'';
+            document.getElementById('partyEditPhone').value=item.phone||'';
+            document.getElementById('partyEditGuests').value=item.guests||1;
+            document.getElementById('partyEditPaid').value=item.paid||0;
+            document.getElementById('partyEditNotes').value=item.notes||'';
+            document.getElementById('partyEditBookingModal').classList.remove('hidden');document.getElementById('partyEditBookingModal').classList.add('flex');
+            updatePartyEditTotalHint();
+        };
+        function updatePartyEditTotalHint(){
+            const guests=Number(document.getElementById('partyEditGuests').value||0), event=window.currentPartyEvent, total=Number(event?.price||0)*guests;
+            document.getElementById('partyEditTotalHint').textContent=`الإجمالي الجديد: ${partyMoney(total)} — تحقق من المبلغ المقبوض.`;
+        }
+        document.getElementById('partyEditGuests').addEventListener('input',updatePartyEditTotalHint);
+        document.getElementById('partyEditBookingForm').addEventListener('submit',async ev=>{
+            ev.preventDefault();const id=partyEditingBookingId,item=(window.partyBookings||[]).find(x=>x.id===id);if(!item||!partyCanManageBooking(item))return showToast('لا يمكنك تعديل هذا الحجز','error');
+            const name=document.getElementById('partyEditName').value.trim(),phone=document.getElementById('partyEditPhone').value.trim(),guests=Number(document.getElementById('partyEditGuests').value),paid=Number(document.getElementById('partyEditPaid').value),notes=document.getElementById('partyEditNotes').value.trim();
+            const otherGuests=(window.partyBookings||[]).filter(x=>x.id!==id&&x.status!=='cancelled').reduce((n,x)=>n+Number(x.guests||0),0),event=window.currentPartyEvent,total=Number(event?.price??(Number(item.total||0)/Math.max(1,Number(item.guests||1))))*guests;
+            if(!name||!phone||!Number.isInteger(guests)||guests<1||otherGuests+guests>Number(event?.capacity||Infinity)||!Number.isFinite(paid)||paid<0||paid>total)return showToast('البيانات غير صحيحة أو السعة غير كافية','error');
+            try{await window.updateDoc(window.doc(window.db,'party_bookings',id),{name,phone,guests,paid,total,notes,updatedAt:new Date().toISOString(),updatedBy:partyUser()});closePartyEditBooking();showToast('تم تعديل الحجز بنجاح','success');}catch(err){console.error(err);showToast('تعذر تعديل الحجز','error');}
+        });
+        window.deletePartyBooking = async function(id) {
+            if (!partyIsAdmin()) return showToast('الحذف النهائي للحجوزات متاح لساندرا فقط','error');
+            const item=(window.partyBookings||[]).find(x=>x.id===id);if(!item)return;
+            if(!await partyAskConfirm('حذف الحجز',`حذف الحجز ${item.bookingCode||item.name} نهائياً؟`))return;
+            try{await window.deleteDoc(window.doc(window.db,'party_bookings',id));showToast('تم حذف الحجز نهائياً','success');}catch(err){console.error(err);showToast('تعذر حذف الحجز','error');}
+        };
+
+        window.collectPartyBalance = async function(id) {
+            const item = (window.partyBookings||[]).find(x=>x.id===id);
+            if (!item) return;
+            if (!partyCanManageBooking(item)) return showToast('لا يمكنك تعديل دفعات حجز موظف آخر','error');
+            const balance = Math.max(0,Number(item.total||0)-Number(item.paid||0));
+            if (!balance) return showToast('الحجز مدفوع بالكامل','info');
+            if (!await partyAskConfirm('تأكيد استلام دفعة',`تأكيد استلام ${partyMoney(balance)} من ${item.name}؟`,false)) return;
+            try {
+                await window.updateDoc(window.doc(window.db,'party_bookings',id),{paid:Number(item.total||0),updatedAt:new Date().toISOString(),updatedBy:sessionStorage.getItem('iaat_logged_user')||''});
+                showToast('تم تسجيل تسديد المبلغ المتبقي','success');
+            } catch(err) { showToast('تعذر تحديث الدفعة','error'); }
+        };
+        window.cancelPartyBooking = async function(id) {
+            const item = (window.partyBookings||[]).find(x=>x.id===id);
+            if (!item) return;
+            if (!partyCanManageBooking(item)) return showToast('لا يمكنك إلغاء حجز موظف آخر','error');
+            if (!await partyAskConfirm('إلغاء الحجز',`إلغاء حجز ${item.name}؟ ستعود المقاعد إلى السعة المتاحة.`)) return;
+            try {
+                await window.updateDoc(window.doc(window.db,'party_bookings',id),{status:'cancelled',cancelledAt:new Date().toISOString(),cancelledBy:sessionStorage.getItem('iaat_logged_user')||''});
+                showToast('تم إلغاء الحجز وإعادة المقاعد','success');
+            } catch(err) { showToast('تعذر إلغاء الحجز','error'); }
+        };
+        window.exportPartyBookings = function() {
+            const rows = window.partyBookings || [];
+            if (!rows.length) return showToast('لا توجد حجوزات للتصدير','info');
+            const esc = v => '"' + String(v??'').replace(/"/g,'""') + '"';
+            const csv = '\uFEFF' + ['رقم الحجز,الاسم,الهاتف,عدد الأشخاص,الإجمالي,المدفوع,المتبقي,الحالة,ملاحظات',
+                ...rows.map(x=>[x.bookingCode,x.name,x.phone,x.guests,x.total,x.paid,Math.max(0,Number(x.total||0)-Number(x.paid||0)),x.status==='cancelled'?'ملغى':'مؤكد',x.notes].map(esc).join(','))].join('\r\n');
+            const url = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+            const a = document.createElement('a'); a.href=url; a.download=`iaat_party_bookings_${new Date().toISOString().slice(0,10)}.csv`; a.click(); URL.revokeObjectURL(url);
+            showToast('تم تصدير سجل الحجوزات','success');
+        };
+
+            // Lightweight system-wide Arabic/English switch. Persist preference locally.
+        window.toggleClubLanguage=function(){
+          const next=document.documentElement.lang==='ar'?'en':'ar';document.documentElement.lang=next;document.documentElement.dir=next==='ar'?'rtl':'ltr';localStorage.setItem('iaatClubLang',next);
+          const map={
+            'إدارة المسبح':'Pool Management','الحفلات والحجوزات':'Events & Reservations','إدارة الحفلات والحجوزات':'Events & Reservations','إعداد الحفلة':'Event Setup','اسم الحفلة / المناسبة':'Event / Party Name','تاريخ الحفلة':'Event Date','وقت البداية':'Start Time','سعر البطاقة ($)':'Ticket Price ($)','العدد الأقصى':'Capacity','تفاصيل إضافية':'Additional Details','حفظ / تحديث بيانات الحفلة':'Save / Update Event','بطاقة المناسبة':'Event Details','لا توجد حفلة':'No Event','تسجيل حجز جديد':'New Booking','اسم صاحب الحجز':'Booking Name','رقم الهاتف':'Phone Number','عدد الأشخاص':'Guests','المبلغ المقبوض ($)':'Amount Paid ($)','ملاحظات':'Notes','تأكيد وإضافة الحجز':'Confirm Booking','سجل الحجوزات':'Booking List','بحث بالاسم أو الهاتف...':'Search name or phone...','إجمالي الحجوزات':'Total Bookings','عدد الأشخاص':'Guests','المبالغ المقبوضة':'Collected','المبالغ المتبقية':'Outstanding','حذف الحفلة':'Delete Event','حذف نهائي':'Delete permanently','تعديل الحجز':'Edit Booking','إلغاء الحجز':'Cancel Booking','تصدير':'Export','رجوع':'Back','تأكيد':'Confirm','إلغاء':'Cancel','حفظ التعديل':'Save Changes','إلغاء الحجز':'Cancel Booking','الحالة':'Status','الإجراءات':'Actions','الاسم / الهاتف':'Name / Phone','الأشخاص':'Guests','الإجمالي':'Total','المدفوع':'Paid','المتبقي':'Balance','مدفوع':'Paid','ملغى':'Cancelled','مؤكد':'Confirmed','عربون / متبقي':'Deposit / Balance','الحجز المؤكد يخصم عدد الأشخاص من السعة المتاحة. يمكن تعديل حالة الدفع أو إلغاء الحجز من الإجراءات.':'Confirmed bookings deduct guests from available capacity. Payment status can be updated or bookings cancelled from Actions.'};
+          const reverse=Object.fromEntries(Object.entries(map).map(([a,b])=>[b,a]));const dict=next==='en'?map:reverse;
+          const roots=[document.getElementById('partyModule'),document.getElementById('poolModuleBtn'),document.getElementById('partyModuleBtn')];
+          roots.forEach(root=>{if(!root)return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const raw=node.nodeValue.trim();if(dict[raw])node.nodeValue=node.nodeValue.replace(raw,dict[raw]);}});
+          document.querySelectorAll('#partyModule input').forEach(el=>{const t=el.placeholder;if(dict[t])el.placeholder=dict[t];});
+          const langBtn=document.querySelector('button[onclick="toggleClubLanguage()"]');if(langBtn)langBtn.innerHTML=next==='en'?'<i class="fa-solid fa-language"></i><span class="ml-1">EN / AR</span>':'<i class="fa-solid fa-language"></i><span class="ml-1">AR / EN</span>';
+        };
+        if(localStorage.getItem('iaatClubLang')==='en'){window.toggleClubLanguage();}
+</script>
 </body>
 </html>
