@@ -235,7 +235,7 @@
       padding: 7px 12px 7px 30px;
       border: 1px solid #e2e8f0;
       border-radius: 20px;
-      font-size: 14px;
+      font-size: 13px;
       outline: none;
       background: #f8fafc;
       width: 140px;
@@ -944,29 +944,6 @@
   <!-- Back to top button -->
   <button id="topBtn"><i class="fas fa-arrow-up"></i></button>
 
-  <!-- WELCOME PROMO AD MODAL (5 SECONDS) -->
-  <div id="promoAdModal" class="modal-overlay" style="display: none; z-index: 9999;">
-    <div class="modal-box" style="text-align: center; max-width: 420px; padding: 30px 20px; border-top: 5px solid var(--accent-gold);">
-      <span class="modal-close" onclick="closeModal('promoAdModal')">&times;</span>
-      <div style="font-size: 40px; color: var(--accent-gold); margin-bottom: 10px;">
-        <i class="fas fa-music"></i>
-      </div>
-      <span style="background: rgba(195, 155, 75, 0.12); color: var(--accent-gold); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 8px;">
-        Special Event
-      </span>
-      <h2 style="font-size: 22px; color: var(--accent); margin-bottom: 8px;">Live Music Party Night</h2>
-      <p style="font-size: 14px; color: #555; margin-bottom: 20px; line-height: 1.6;">
-        Join us on <strong>October 31st</strong> for an unforgettable musical evening and luxury entertainment!
-      </p>
-      <button type="button" class="btn btn-primary" onclick="goToPartySection()" style="width: 100%; border-radius: 30px; margin-bottom: 10px;">
-        <i class="fas fa-ticket"></i> Book Party Now
-      </button>
-      <button type="button" class="btn" onclick="closeModal('promoAdModal')" style="width: 100%; border-radius: 30px; background: #f1f5f9; border: none; font-size: 13px;">
-        Continue Browsing
-      </button>
-    </div>
-  </div>
-
   <!-- CUSTOM POP MESSAGE MODAL -->
   <div id="customAlertOverlay">
     <div id="customAlertBox">
@@ -1008,7 +985,7 @@
       <button class="nav-toggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
       
       <nav class="main-nav">
-        <div class="nav-search-box" id="navSearchContainer">
+               <div class="nav-search-box" id="navSearchContainer">
           <i class="fas fa-search"></i>
           <input type="text" id="navSearchInput" placeholder="Search section..." onkeyup="filterNavSections()">
         </div>
@@ -1027,7 +1004,6 @@
         </div>
 
         <a href="#events"><i class="fas fa-glass-cheers"></i> Weddings</a>
-        <a href="#party"><i class="fas fa-music"></i> Party</a>
         <a href="#restaurant"><i class="fas fa-utensils"></i> Restaurant</a>
         <a href="#reviews"><i class="fas fa-star"></i> Reviews</a>
         <a href="#hours"><i class="fas fa-clock"></i> Hours</a>
@@ -1280,53 +1256,18 @@
     </div>
   </div>
 
-  <!-- BOOKING DEPOSIT / WHISH MONEY MODAL -->
-  <div id="depositModal" class="modal-overlay">
-    <div class="modal-box" style="max-width: 480px; text-align: center;">
-      <span class="modal-close" onclick="closeModal('depositModal')" style="right: 20px; left: auto;">&times;</span>
-      <div style="margin-bottom: 14px;">
-        <img src="https://i.top4top.io/p_3940varcx1.jpg" alt="Whish Money" style="height: 50px; object-fit: contain;" onload="this.classList.add('loaded')">
+  <!-- SUCCESS BOOKING CONFIRMATION MODAL -->
+  <div id="successBookingModal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 420px; text-align: center; padding: 35px 24px; position: relative;">
+      <span class="modal-close" onclick="closeModal('successBookingModal')">&times;</span>
+      <div style="font-size: 50px; color: #19522d; margin-bottom: 14px;">
+        <i class="fas fa-check-circle"></i>
       </div>
-      <h2 style="font-size: 20px; color: var(--accent); margin-bottom: 8px;"><i class="fas fa-wallet"></i> تأكيد الحجز (دفع العربون)</h2>
-      <p style="font-size: 14.5px; color: #444; margin-bottom: 16px; line-height: 1.7;">
-        لتأكيد حجزك، يُرجى تحويل عربون التأكيد عبر تطبيق <strong>Whish Money</strong> على الرقم التالي:
+      <h2 style="font-size: 22px; margin-bottom: 10px; color: var(--accent);">Booking Submitted!</h2>
+      <p style="font-size: 15px; color: #444; margin-bottom: 25px; line-height: 1.6; font-weight: 600;">
+        We will reach out to you shortly
       </p>
-      
-      <div style="background: #f8fafc; padding: 14px; border-radius: 12px; border: 1.5px dashed var(--accent-gold); margin-bottom: 16px;" dir="ltr">
-        <span style="display: block; font-size: 13px; color: #666; margin-bottom: 4px;">Whish Account Number:</span>
-        <span style="font-size: 22px; font-weight: 800; color: var(--accent);">03822311</span>
-      </div>
-
-      <p style="font-size: 14px; color: #555; margin-bottom: 20px; line-height: 1.7;">
-        بعد إتمام الدفع، انقر أدناه لإرسال تفاصيل الحجز ووصل الدفع عبر الواتساب إلى الرقم: <strong dir="ltr">+961 71 561 003</strong>
-      </p>
-
-      <a id="depositWhatsappBtn" href="#" target="_blank" class="btn btn-primary" style="width: 100%; border-radius: 30px; background: #25d366; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;"><i class="fab fa-whatsapp" style="font-size: 18px;"></i> إرسال تفاصيل الحجز عبر واتساب</a>
-    </div>
-  </div>
-
-  <!-- PARTY PAYMENT MODAL (DYNAMIC LANGUAGE) -->
-  <div id="partyPaymentModal" class="modal-overlay">
-    <div class="modal-box" style="max-width: 480px; text-align: center;" id="partyPaymentBoxDir" dir="ltr">
-      <span class="modal-close" id="partyPaymentCloseBtn" onclick="closeModal('partyPaymentModal')" style="right: 20px; left: auto;">&times;</span>
-      <div style="margin-bottom: 14px;">
-        <img src="https://i.top4top.io/p_3940varcx1.jpg" alt="Whish Money" style="height: 50px; object-fit: contain;" onload="this.classList.add('loaded')">
-      </div>
-      <h2 id="ppTitle" style="font-size: 20px; color: var(--accent); margin-bottom: 8px;"><i class="fas fa-wallet"></i> Payment via Whish Money</h2>
-      <p id="ppDesc" style="font-size: 14.5px; color: #444; margin-bottom: 16px; line-height: 1.7;">
-        To confirm your reservation for our special event on <strong>October 31st</strong>, please complete your payment via <strong>Whish Money</strong> using the following account number:
-      </p>
-      
-      <div style="background: #f8fafc; padding: 14px; border-radius: 12px; border: 1.5px dashed var(--accent-gold); margin-bottom: 16px;" dir="ltr">
-        <span style="display: block; font-size: 13px; color: #666; margin-bottom: 4px;">Whish Account Number:</span>
-        <span style="font-size: 22px; font-weight: 800; color: var(--accent);">03822311</span>
-      </div>
-
-      <p id="ppFooter" style="font-size: 14px; color: #555; margin-bottom: 20px; line-height: 1.7;">
-        After completing the payment, please send the receipt photo via WhatsApp to: <strong dir="ltr">+961 71 561 003</strong> to finalize your booking.
-      </p>
-
-      <a id="partyWhatsappBtn" href="#" target="_blank" class="btn btn-primary" style="width: 100%; border-radius: 30px; background: #25d366; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;"><i class="fab fa-whatsapp" style="font-size: 18px;"></i> Send Payment Receipt via WhatsApp</a>
+      <a id="whatsappRedirectBtn" href="#" target="_blank" class="btn btn-primary" style="width: 100%; border-radius: 30px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; background: #25d366;"><i class="fab fa-whatsapp" style="font-size: 18px;"></i> Redirecting to WhatsApp</a>
     </div>
   </div>
 
@@ -1564,65 +1505,6 @@
     <button class="btn btn-primary" style="margin-top:18px;" onclick="openBookingModal('wedding_hall')"><i class="fas fa-glass-cheers"></i> Book Hall</button>
   </section>
 
-  <!-- PARTY SECTION (WITH DUAL LANGUAGE TOGGLE) -->
-  <section id="party" class="container section" style="background: #ffffff; padding: 40px; border-radius: var(--radius); border: 1px solid rgba(0,0,0,0.06); margin-top: 30px;">
-    <!-- Language Switcher Bar -->
-    <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
-      <button type="button" class="btn" onclick="togglePartyLanguage()" id="partyLangBtn" style="background: rgba(25, 82, 45, 0.08); color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; font-size: 13px; font-weight: 700; padding: 6px 16px;">
-        <i class="fas fa-globe"></i> <span id="partyLangText">عربي / Arabic</span>
-      </button>
-    </div>
-
-    <div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center;" id="partyContainerDir" dir="ltr">
-      <div style="flex: 1; min-width: 280px; display: flex; justify-content: center;">
-        <img src="https://d.top4top.io/p_3940varcx1.jpg" alt="Party Event" style="width: 100%; max-width: 450px; border-radius: var(--radius); object-fit: cover;" onload="this.classList.add('loaded')">
-      </div>
-      <div style="flex: 1; min-width: 280px;" id="partyContentAlign">
-        <span id="partyBadge" style="background: rgba(195, 155, 75, 0.12); color: var(--accent-gold); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 10px;">
-          <i class="fas fa-calendar-alt"></i> October 31st
-        </span>
-        <h2 id="partyTitle" style="font-size: 26px; color: var(--accent); margin-bottom: 12px;"><i class="fas fa-music"></i> Special Live Music & Party Night</h2>
-        <p id="partyDesc" style="font-size: 15px; color: #555; margin-bottom: 20px; line-height: 1.7;">
-          Join us for our massive party event on <strong>October 31st</strong>! Secure your seat now and enjoy an exceptional evening and luxury entertainment at Iaat Country Club.
-        </p>
-        
-        <form id="partyForm" style="display: flex; flex-direction: column; gap: 14px;">
-          <label id="partyNameLabel" style="font-size: 13.5px; color: #444; display: flex; flex-direction: column; font-weight: 600;">
-            <span class="label-text"><i class="fas fa-user"></i> Full Name</span>
-            <input type="text" id="partyName" required placeholder="Enter your full name" style="width: 100%; padding: 11px 14px; border: 1.5px solid #e2e8f0; border-radius: 10px; margin-top: 6px; font-size: 14px; background: #f8fafc;">
-          </label>
-          
-          <label id="partyPhoneLabel" style="font-size: 13.5px; color: #444; display: flex; flex-direction: column; font-weight: 600;">
-            <span class="label-text"><i class="fas fa-phone"></i> Phone Number</span>
-            <input type="tel" id="partyPhone" required placeholder="Enter your phone number" style="width: 100%; padding: 11px 14px; border: 1.5px solid #e2e8f0; border-radius: 10px; margin-top: 6px; font-size: 14px; background: #f8fafc;">
-          </label>
-
-          <label id="partyTicketLabel" style="font-size: 13.5px; color: #444; display: flex; flex-direction: column; font-weight: 600;">
-            <span class="label-text"><i class="fas fa-ticket"></i> Ticket Type & Price</span>
-            <select id="partyTicketType" required onchange="calculatePartyTotal()" style="width: 100%; padding: 11px 14px; border: 1.5px solid #e2e8f0; border-radius: 10px; margin-top: 6px; font-size: 14px; background: #f8fafc;">
-              <option value="" disabled selected>Select Ticket Type</option>
-              <option value="40" data-en="Standard Seats ($40)" data-ar="مقاعد عادية ($40)">Standard Seats ($40)</option>
-              <option value="50" data-en="Premium Seats ($50)" data-ar="مقاعد مميزة ($50)">Premium Seats ($50)</option>
-              <option value="60" data-en="VIP Front Seats ($60)" data-ar="مقاعد أمامية VIP ($60)">VIP Front Seats ($60)</option>
-            </select>
-          </label>
-
-          <label id="partyPersonsLabel" style="font-size: 13.5px; color: #444; display: flex; flex-direction: column; font-weight: 600;">
-            <span class="label-text"><i class="fas fa-users"></i> Number of Persons</span>
-            <input type="number" id="partyPersons" required min="1" value="1" onchange="calculatePartyTotal()" style="width: 100%; padding: 11px 14px; border: 1.5px solid #e2e8f0; border-radius: 10px; margin-top: 6px; font-size: 14px; background: #f8fafc;">
-          </label>
-
-          <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
-            <span id="partyTotalLabel" style="font-weight: 600; color: var(--accent);">Total Amount:</span>
-            <span id="partyTotalDisplay" style="font-size: 20px; font-weight: 800; color: var(--accent-gold);">$0</span>
-          </div>
-
-          <button type="submit" id="partySubmitBtn" class="btn btn-primary" style="width: 100%; border-radius: 30px; margin-top: 6px;"><i class="fas fa-arrow-right"></i> Proceed to Payment</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
   <!-- RESTAURANT -->
   <section id="restaurant" class="container section">
     <h2>Restaurant</h2>
@@ -1636,15 +1518,15 @@
       <h2>Client Reviews & Testimonials</h2>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
 
-        <button class="btn btn-primary" onclick="openReviewModal()">
-          <i class="fas fa-star"></i> Add Website Review
-        </button>
+  <button class="btn btn-primary" onclick="openReviewModal()">
+    <i class="fas fa-star"></i> Add Website Review
+  </button>
 
-        <a class="btn google-review-button" href="https://www.google.com/search?q=IAAT+COUNTRY+CLUB" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-google"></i> Add Google Review
-        </a>
+  <a class="btn google-review-button" href="https://www.google.com/search?q=IAAT+COUNTRY+CLUB" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-google"></i> Add Google Review
+  </a>
 
-      </div>
+</div>
     </div>
     <p style="margin-bottom: 15px;">See what our valued guests have to say about their experiences at Iaat Country Club.</p>
     
@@ -1903,7 +1785,7 @@
     };
 
     // ============================================================
-    // REVIEWS LOGIC
+    // REVIEWS LOGIC (OPTIONS MENU & REPORT FIX)
     // ============================================================
 
     window.openReviewModal = function() {
@@ -1952,8 +1834,10 @@
       }
     };
 
+    // Toggle Three Dots Dropdown Menu
     window.toggleCommentMenu = function(id, event) {
       event.stopPropagation();
+      // إغلاق أي قوائم مفتوحة أخرى أولاً
       document.querySelectorAll('.comment-dropdown-menu').forEach(menu => {
         if (menu.id !== `commentMenu-${id}`) menu.classList.remove('show');
       });
@@ -1963,12 +1847,14 @@
       }
     };
 
+    // إغلاق القوائم عند النقر في أي مكان خارجها
     window.addEventListener('click', () => {
       document.querySelectorAll('.comment-dropdown-menu').forEach(menu => {
         menu.classList.remove('show');
       });
     });
 
+    // مشاركة التعليق
     window.shareReview = function(id, authorName, commentText) {
       const shareUrl = window.location.origin + window.location.pathname + "?commentId=" + id;
       if (navigator.clipboard) {
@@ -1982,6 +1868,7 @@
       }
     };
 
+    // فتح نافذة الإبلاغ
     window.openReportModal = function(id, authorName, commentText) {
       if (!currentUser) {
         openModal('loginModal');
@@ -1994,6 +1881,7 @@
       openModal('reportReviewModal');
     };
 
+    // إرسال الإبلاغ لقاعدة البيانات
     document.getElementById("reportForm").addEventListener("submit", async function(e) {
       e.preventDefault();
       const reviewId = document.getElementById("reportReviewId").value;
@@ -2177,18 +2065,22 @@
         const safeName = String(name).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
         const safeComment = String(r.comment || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 
+        // تحديد ما إذا كان المستخدم الحالي هو صاحب التعليق
         const isOwner = currentUser && currentUser.uid === r.userId;
 
+        // قائمة الثلاث نقاط (Three Dots Menu) المنسدلة
         let menuItemsHtml = `
           <button onclick="shareReview('${r.id}', '${safeName.replace(/'/g, "\\'")}', '${safeComment.replace(/'/g, "\\'")}')"><i class="fas fa-share-alt"></i> Share</button>
         `;
 
+        // زر التبليغ يظهر فقط لغير صاحب التعليق
         if (!isOwner) {
           menuItemsHtml += `
             <button onclick="openReportModal('${r.id}', '${safeName.replace(/'/g, "\\'")}', '${safeComment.replace(/'/g, "\\'")}')" style="color: #dc2626;"><i class="fas fa-flag"></i> Report</button>
           `;
         }
 
+        // خيارات التعديل والحذف تظهر فقط لصاحب التعليق
         if (isOwner) {
           menuItemsHtml += `
             <button onclick="openEditReviewModal('${r.id}', '${safeComment.replace(/'/g, "\\'")}', ${rating})"><i class="fas fa-edit"></i> Edit</button>
@@ -2298,269 +2190,145 @@
       });
     }
 
-    // Party Section Language Toggle Logic
-    let currentPartyLang = 'en';
-    window.togglePartyLanguage = function() {
-      currentPartyLang = currentPartyLang === 'en' ? 'ar' : 'en';
-      
-      const containerDir = document.getElementById("partyContainerDir");
-      const contentAlign = document.getElementById("partyContentAlign");
-      const langText = document.getElementById("partyLangText");
-      
-      const badge = document.getElementById("partyBadge");
-      const title = document.getElementById("partyTitle");
-      const desc = document.getElementById("partyDesc");
-      
-      const nameLabelText = document.querySelector("#partyNameLabel .label-text");
-      const nameInput = document.getElementById("partyName");
-      
-      const phoneLabelText = document.querySelector("#partyPhoneLabel .label-text");
-      const phoneInput = document.getElementById("partyPhone");
-      
-      const ticketLabelText = document.querySelector("#partyTicketLabel .label-text");
-      const ticketSelect = document.getElementById("partyTicketType");
-      
-      const personsLabelText = document.querySelector("#partyPersonsLabel .label-text");
-      const totalLabel = document.getElementById("partyTotalLabel");
-      const submitBtn = document.getElementById("partySubmitBtn");
-
-      const paymentBoxDir = document.getElementById("partyPaymentBoxDir");
-      const ppTitle = document.getElementById("ppTitle");
-      const ppDesc = document.getElementById("ppDesc");
-      const ppFooter = document.getElementById("ppFooter");
-      const partyCloseBtn = document.getElementById("partyPaymentCloseBtn");
-      const partyWhatsappBtn = document.getElementById("partyWhatsappBtn");
-
-      if (currentPartyLang === 'ar') {
-        containerDir.dir = "rtl";
-        contentAlign.style.textAlign = "right";
-        langText.textContent = "English / إنجليزي";
-
-        badge.innerHTML = `<i class="fas fa-calendar-alt"></i> 31 October`;
-        title.innerHTML = `<i class="fas fa-music"></i> حفل سهرة فنية وموسيقية مميزة`;
-        desc.innerHTML = `انضموا إلينا في حفلنا الضخم يوم <strong>31 October</strong>! احجز مقعدك الآن واستمتع بسهرة مميزة وأجواء ترفيهية راقية في إيات كاونتري كلوب.`;
-
-        if (nameLabelText) nameLabelText.innerHTML = `<i class="fas fa-user"></i> الاسم الكامل`;
-        if (nameInput) {
-          nameInput.placeholder = "أدخل اسمك الكامل";
-          nameInput.style.textAlign = "right";
-        }
-
-        if (phoneLabelText) phoneLabelText.innerHTML = `<i class="fas fa-phone"></i> رقم الهاتف`;
-        if (phoneInput) {
-          phoneInput.placeholder = "أدخل رقم هاتفك";
-          phoneInput.style.textAlign = "right";
-        }
-
-        if (ticketLabelText) ticketLabelText.innerHTML = `<i class="fas fa-ticket"></i> نوع البطاقة والسعر`;
-        if (personsLabelText) personsLabelText.innerHTML = `<i class="fas fa-users"></i> عدد الأشخاص`;
-
-        totalLabel.textContent = "المجموع الكلي:";
-        submitBtn.innerHTML = `<i class="fas fa-arrow-right"></i> المتابعة إلى الدفع`;
-
-        if (ticketSelect) {
-          for (let opt of ticketSelect.options) {
-            if (opt.value) {
-              opt.textContent = opt.getAttribute("data-ar");
-            } else {
-              opt.textContent = "اختر نوع المقعد";
-            }
-          }
-        }
-
-        if(paymentBoxDir) paymentBoxDir.dir = "rtl";
-        if(partyCloseBtn) partyCloseBtn.style.right = "auto";
-        if(partyCloseBtn) partyCloseBtn.style.left = "20px";
-        if(ppTitle) ppTitle.innerHTML = `<i class="fas fa-wallet"></i> الدفع عبر Whish Money`;
-        if(ppDesc) ppDesc.innerHTML = `لتأكيد حجزك لحفلنا المميز يوم <strong>31 October</strong>، يُرجى إتمام عملية الدفع عبر تطبيق <strong>Whish Money</strong> على الرقم التالي:`;
-        if(ppFooter) ppFooter.innerHTML = `بعد إتمام عملية الدفع، يُرجى إرسال صورة وصل الفاتورة عبر واتساب إلى الرقم التالي: <strong dir="ltr">+961 71 561 003</strong> لتأكيد الحجز نهائياً.`;
-        if(partyWhatsappBtn) partyWhatsappBtn.innerHTML = `<i class="fab fa-whatsapp" style="font-size: 18px;"></i> إرسال وصل الدفع عبر واتساب`;
-
-      } else {
-        containerDir.dir = "ltr";
-        contentAlign.style.textAlign = "left";
-        langText.textContent = "عربي / Arabic";
-
-        badge.innerHTML = `<i class="fas fa-calendar-alt"></i> October 31st`;
-        title.innerHTML = `<i class="fas fa-music"></i> Special Live Music & Party Night`;
-        desc.innerHTML = `Join us for our massive party event on <strong>October 31st</strong>! Secure your seat now and enjoy an exceptional evening and luxury entertainment at Iaat Country Club.`;
-
-        if (nameLabelText) nameLabelText.innerHTML = `<i class="fas fa-user"></i> Full Name`;
-        if (nameInput) {
-          nameInput.placeholder = "Enter your full name";
-          nameInput.style.textAlign = "left";
-        }
-
-        if (phoneLabelText) phoneLabelText.innerHTML = `<i class="fas fa-phone"></i> Phone Number`;
-        if (phoneInput) {
-          phoneInput.placeholder = "Enter your phone number";
-          phoneInput.style.textAlign = "left";
-        }
-
-        if (ticketLabelText) ticketLabelText.innerHTML = `<i class="fas fa-ticket"></i> Ticket Type & Price`;
-        if (personsLabelText) personsLabelText.innerHTML = `<i class="fas fa-users"></i> Number of Persons`;
-
-        totalLabel.textContent = "Total Amount:";
-        submitBtn.innerHTML = `<i class="fas fa-arrow-right"></i> Proceed to Payment`;
-
-        if (ticketSelect) {
-          for (let opt of ticketSelect.options) {
-            if (opt.value) {
-              opt.textContent = opt.getAttribute("data-en");
-            } else {
-              opt.textContent = "Select Ticket Type";
-            }
-          }
-        }
-
-        if(paymentBoxDir) paymentBoxDir.dir = "ltr";
-        if(partyCloseBtn) partyCloseBtn.style.right = "20px";
-        if(partyCloseBtn) partyCloseBtn.style.left = "auto";
-        if(ppTitle) ppTitle.innerHTML = `<i class="fas fa-wallet"></i> Payment via Whish Money`;
-        if(ppDesc) ppDesc.innerHTML = `To confirm your reservation for our special event on <strong>October 31st</strong>, please complete your payment via <strong>Whish Money</strong> using the following account number:`;
-        if(ppFooter) ppFooter.innerHTML = `After completing the payment, please send the receipt photo via WhatsApp to: <strong dir="ltr">+961 71 561 003</strong> to finalize your booking.`;
-        if(partyWhatsappBtn) partyWhatsappBtn.innerHTML = `<i class="fab fa-whatsapp" style="font-size: 18px;"></i> Send Payment Receipt via WhatsApp`;
-      }
-    };
-
-    window.calculatePartyTotal = function() {
-      const ticketTypeSelect = document.getElementById("partyTicketType");
-      const personsInput = document.getElementById("partyPersons");
-      const totalDisplay = document.getElementById("partyTotalDisplay");
-      
-      const price = parseFloat(ticketTypeSelect.value) || 0;
-      const persons = parseInt(personsInput.value) || 1;
-      const total = price * persons;
-      
-      if(totalDisplay) totalDisplay.textContent = `$${total}`;
-    };
-
-    const partyForm = document.getElementById("partyForm");
-    if (partyForm) {
-      partyForm.addEventListener("submit", async function(e) {
-        e.preventDefault();
-        if (!currentUser) {
-          openModal('loginModal');
-          return;
-        }
-
-        const name = document.getElementById("partyName").value.trim();
-        const phone = document.getElementById("partyPhone").value.trim();
-        const ticketTypeSelect = document.getElementById("partyTicketType");
-        const ticketText = ticketTypeSelect.options[ticketTypeSelect.selectedIndex].text;
-        const ticketPrice = ticketTypeSelect.value;
-        const persons = document.getElementById("partyPersons").value;
-        const total = parseFloat(ticketPrice) * parseInt(persons);
-
-        try {
-          await addDoc(collection(db, "bookings"), {
-            userId: currentUser.uid,
-            bookingType: "party_ticket",
-            name: name,
-            phone: phone,
-            ticketType: ticketText,
-            persons: persons,
-            total: total,
-            createdAt: serverTimestamp()
-          });
-
-          let whatsappMsg = "";
-          if (currentPartyLang === 'ar') {
-            whatsappMsg = `*حجز حفل جديد - 31 October*\n*Iaat Country Club*\n\n👤 *الاسم:* ${name}\n📱 *رقم الهاتف:* ${phone}\n🎫 *نوع البطاقة:* ${ticketText}\n👥 *عدد الأشخاص:* ${persons}\n💰 *المجموع:* $${total}\n\nللحجز، يُرجى الدفع لتأكيد الحجز عبر Whish Money على الرقم:\n03822311\n\nيرجى إرسال وصل الفاتورة إلى الرقم +96171561003`;
-          } else {
-            whatsappMsg = `*NEW PARTY BOOKING - October 31*\n*Iaat Country Club*\n\n👤 *Name:* ${name}\n📱 *Phone:* ${phone}\n🎫 *Ticket Type:* ${ticketText}\n👥 *Persons:* ${persons}\n💰 *Total:* $${total}\n\nPlease complete payment via Whish Money to:\n03822311\n\nSend receipt to +96171561003`;
-          }
-          
-          const whatsappUrl = `https://wa.me/96171561003?text=${encodeURIComponent(whatsappMsg)}`;
-          
-          const partyWhatsappBtn = document.getElementById("partyWhatsappBtn");
-          if(partyWhatsappBtn) partyWhatsappBtn.href = whatsappUrl;
-
-          openModal('partyPaymentModal');
-          partyForm.reset();
-          document.getElementById("partyTotalDisplay").textContent = "$0";
-
-        } catch(err) {
-          showPopupMessage("Failed to save booking. Please try again.", "Error", "fas fa-times-circle");
-        }
-      });
-    }
-
-    // --- تعديل دالة الإرسال العامة للحجوزات لتظهر نافذة دفع العربون (Whish / تأكيد الحجز) ---
     window.submitBookingToFirebase = async function(e, data) {
-      if (!currentUser) {
-        closeModal('bookingModal');
-        openModal('loginModal');
-        return;
-      }
+if (!currentUser) {
+closeModal('bookingModal');
+openModal('loginModal');
+return;
+}
 
-      const type = data.get("booking_type") || "N/A";
-      const name = data.get("name") || "N/A";
-      const phone = data.get("phone") || "N/A";
-      const email = data.get("email") || "N/A";
-      const guests = data.get("guests") || "N/A";
-      const notes = data.get("notes") || "None";
+const type = data.get("booking_type") || "N/A";
+const name = data.get("name") || "N/A";
+const phone = data.get("phone") || "N/A";
+const email = data.get("email") || "N/A";
+const guests = data.get("guests") || "N/A";
+const notes = data.get("notes") || "None";
 
-      let checkinVal = "N/A";
-      let checkoutVal = "N/A";
-      let dateVal = "N/A";
-      let timeVal = "N/A";
+let checkinVal = "N/A";
+let checkoutVal = "N/A";
+let dateVal = "N/A";
+let timeVal = "N/A";
 
-      if (type === "chalet") {
-        checkinVal = data.get("checkin") || "N/A";
-        checkoutVal = data.get("checkout") || "N/A";
-      } else {
-        dateVal = data.get("single_date") || "N/A";
-        timeVal = data.get("single_time") || "N/A";
-      }
+if (type === "chalet") {
+checkinVal = data.get("checkin") || "N/A";
+checkoutVal = data.get("checkout") || "N/A";
+} else {
+dateVal = data.get("single_date") || "N/A";
+timeVal = data.get("single_time") || "N/A";
+}
 
-      try {
-        await addDoc(collection(db, "bookings"), {
-          userId: currentUser.uid,
-          bookingType: type,
-          name: name,
-          phone: phone,
-          email: email,
-          checkin: checkinVal,
-          checkout: checkoutVal,
-          singleDate: dateVal,
-          singleTime: timeVal,
-          guests: guests,
-          notes: notes,
-          status: "pending_deposit",
-          createdAt: serverTimestamp()
-        });
+try {
 
-        let dateSection = "";
-        if (type === "chalet") {
-          dateSection = `📥 *Check-In:* ${checkinVal}\n📤 *Check-Out:* ${checkoutVal}`;
-        } else {
-          dateSection = `📅 *Date:* ${dateVal}\n⏰ *Time:* ${timeVal}`;
-        }
+// =========================
+// SAVE BOOKING TO FIRESTORE
+// =========================
+await addDoc(collection(db, "bookings"), {
+userId: currentUser.uid,
+bookingType: type,
+name: name,
+phone: phone,
+email: email,
+checkin: checkinVal,
+checkout: checkoutVal,
+singleDate: dateVal,
+singleTime: timeVal,
+guests: guests,
+notes: notes,
+createdAt: serverTimestamp()
+});
 
-        const whatsappText = `*طلب حجز جديد (بانتظار دفع العربون)*\n*Iaat Country Club*\n\n━━━━━━━━━━━━━━━━━━\n\n👤 *الاسم:* ${name}\n\n📱 *رقم الهاتف:* ${phone}\n\n📧 *الإيميل:* ${email}\n\n🏷️ *نوع الحجز:* ${type.replace("_", " ").toUpperCase()}\n\n${dateSection}\n\n👥 *عدد الأشخاص:* ${guests}\n\n💬 *ملاحظات:* ${notes}\n\n━━━━━━━━━━━━━━━━━━\n\n💳 يرجى تحويل عربون تأكيد الحجز عبر Whish Money على الرقم: *03822311*\n📸 وإرسال صورة الوصل هنا لتثبيت الحجز.\n\nرقم التواصل: +96171561003`;
+// =========================
+// CREATE WHATSAPP MESSAGE
+// =========================
+let dateSection = "";
 
-        const whatsappUrl = `https://wa.me/96171561003?text=${encodeURIComponent(whatsappText)}`;
+if (type === "chalet") {
 
-        closeModal("bookingModal");
+dateSection =
+`📥 Check-In: ${checkinVal}\n` +
+`📤 Check-Out: ${checkoutVal}`;
 
-        const bookingForm = document.getElementById("bookingForm");
-        if (bookingForm) {
-          bookingForm.reset();
-        }
+} else {
 
-        // فتح نافذة طلب دفع العربون وتجهيز زر الواتساب برقم 71561003
-        const depositWhatsappBtn = document.getElementById("depositWhatsappBtn");
-        if (depositWhatsappBtn) {
-          depositWhatsappBtn.href = whatsappUrl;
-        }
-        openModal('depositModal');
+dateSection =
+`📅 Date: ${dateVal}\n` +
+`⏰ Time: ${timeVal}`;
 
-      } catch (error) {
-        console.error("Booking Error:", error);
-        showPopupMessage("Failed to submit booking. Please try again.", "Booking Error", "fas fa-times-circle");
-      }
-    };
+}
+
+const whatsappText =
+`*NEW BOOKING REQUEST*
+*Iaat Country Club*
+
+━━━━━━━━━━━━━━━━━━
+
+👤 *Name:* ${name}
+
+📱 *Phone:* ${phone}
+
+📧 *Email:* ${email}
+
+🏷️ *Booking Type:* ${type.replace("_", " ").toUpperCase()}
+
+${dateSection}
+
+👥 *Guests:* ${guests}
+
+💬 *Notes:* ${notes}
+
+━━━━━━━━━━━━━━━━━━
+
+Website Booking 
+`;
+
+const whatsappUrl =
+`https://wa.me/96171561003?text=${encodeURIComponent(whatsappText)}`;
+
+// =========================
+// CLOSE BOOKING FORM
+// =========================
+closeModal("bookingModal");
+
+const bookingForm = document.getElementById("bookingForm");
+if (bookingForm) {
+bookingForm.reset();
+}
+
+// =========================
+// SUCCESS MODAL
+// =========================
+const successModal =
+document.getElementById("successBookingModal");
+
+const redirectBtn =
+document.getElementById("whatsappRedirectBtn");
+
+if (redirectBtn) {
+redirectBtn.href = whatsappUrl;
+}
+
+if (successModal) {
+successModal.style.display = "flex";
+}
+
+// =========================
+// REDIRECT TO WHATSAPP
+// =========================
+setTimeout(() => {
+window.location.href = whatsappUrl;
+}, 700);
+
+} catch (error) {
+
+console.error("Booking Error:", error);
+
+showPopupMessage(
+"Failed to submit booking. Please try again.",
+"Booking Error",
+"fas fa-times-circle"
+);
+}
+};
 
     const bookingForm = document.getElementById("bookingForm");
     if (bookingForm) {
@@ -2572,99 +2340,167 @@
     }
 
     const jobForm = document.getElementById("jobForm");
-    if (jobForm) {
-      jobForm.addEventListener("submit", async function(e) {
-        e.preventDefault();
-        
-        if (!currentUser) {
-          closeJobPopup();
-          openModal("loginModal");
-          return;
-        }
-        
-        const name = document.getElementById("jobName").value.trim();
-        const gender = document.getElementById("jobGender").value;
-        const nationality = document.getElementById("jobNationality").value;
-        const phone = document.getElementById("jobPhone").value.trim();
-        const email = document.getElementById("jobEmail").value.trim();
-        const position = document.getElementById("jobPosition").value.trim();
-        const experience = document.getElementById("jobExp").value.trim();
-        
-        if (!name || !gender || !nationality || !phone || !email || !position || !experience) {
-          showPopupMessage("Please fill in all fields.", "Missing Information", "fas fa-exclamation-triangle");
-          return;
-        }
-        
-        try {
-          await addDoc(collection(db, "job_applications"), {
-            userId: currentUser.uid,
-            name: name,
-            gender: gender,
-            nationality: nationality,
-            phone: phone,
-            email: email,
-            position: position,
-            experience: experience,
-            createdAt: serverTimestamp()
-          });
-          
-          const whatsappMsg = `*NEW JOB APPLICATION*\n*Iaat Country Club*\n\n━━━━━━━━━━━━━━━━━━\n\n👤 *Name:* ${name}\n\n🚻 *Gender:* ${gender}\n\n🌍 *Nationality:* ${nationality}\n\n📱 *Phone:* ${phone}\n\n📧 *Email:* ${email}\n\n💼 *Position:* ${position}\n\n📝 *Experience:*\n${experience}\n\n━━━━━━━━━━━━━━━━━━\n\nWebsite Job Application\n`;
-          
-          const whatsappUrl = `https://wa.me/96171561003?text=${encodeURIComponent(whatsappMsg)}`;
-          
-          jobForm.reset();
-          closeJobPopup();
-          
-          showPopupMessage("Your job application has been submitted successfully.", "Application Submitted", "fas fa-check-circle");
-          
-          setTimeout(() => {
-            window.open(whatsappUrl, "_blank");
-          }, 700);
-          
-        } catch (error) {
-          console.error("Job Application Error:", error);
-          showPopupMessage("Failed to submit your job application. Please try again.", "Application Error", "fas fa-times-circle");
-        }
-      });
+
+if (jobForm) {
+  jobForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    
+    if (!currentUser) {
+      closeJobPopup();
+      openModal("loginModal");
+      return;
     }
+    
+    const name = document.getElementById("jobName").value.trim();
+    const gender = document.getElementById("jobGender").value;
+    const nationality = document.getElementById("jobNationality").value;
+    const phone = document.getElementById("jobPhone").value.trim();
+    const email = document.getElementById("jobEmail").value.trim();
+    const position = document.getElementById("jobPosition").value.trim();
+    const experience = document.getElementById("jobExp").value.trim();
+    
+    if (
+      !name ||
+      !gender ||
+      !nationality ||
+      !phone ||
+      !email ||
+      !position ||
+      !experience
+    ) {
+      showPopupMessage(
+        "Please fill in all fields.",
+        "Missing Information",
+        "fas fa-exclamation-triangle"
+      );
+      return;
+    }
+    
+    try {
+      
+      // =========================
+      // SAVE JOB APPLICATION
+      // =========================
+      
+      await addDoc(collection(db, "job_applications"), {
+        
+        userId: currentUser.uid,
+        
+        name: name,
+        gender: gender,
+        nationality: nationality,
+        phone: phone,
+        email: email,
+        position: position,
+        experience: experience,
+        
+        createdAt: serverTimestamp()
+        
+      });
+      
+      // =========================
+      // WHATSAPP MESSAGE
+      // =========================
+      
+      const whatsappMsg =
+        `*NEW JOB APPLICATION*
+*Iaat Country Club*
+
+━━━━━━━━━━━━━━━━━━
+
+👤 *Name:* ${name}
+
+🚻 *Gender:* ${gender}
+
+🌍 *Nationality:* ${nationality}
+
+📱 *Phone:* ${phone}
+
+📧 *Email:* ${email}
+
+💼 *Position:* ${position}
+
+📝 *Experience:*
+${experience}
+
+━━━━━━━━━━━━━━━━━━
+
+Website Job Application
+`;
+      
+      const whatsappUrl =
+        `https://wa.me/96171561003?text=${encodeURIComponent(whatsappMsg)}`;
+      
+      // =========================
+      // RESET FORM
+      // =========================
+      
+      jobForm.reset();
+      
+      // =========================
+      // CLOSE POPUP
+      // =========================
+      
+      closeJobPopup();
+      
+      // =========================
+      // SUCCESS MESSAGE
+      // =========================
+      
+      showPopupMessage(
+        "Your job application has been submitted successfully.",
+        "Application Submitted",
+        "fas fa-check-circle"
+      );
+      
+      // =========================
+      // OPEN WHATSAPP
+      // =========================
+      
+      setTimeout(() => {
+        window.open(whatsappUrl, "_blank");
+      }, 700);
+      
+    } catch (error) {
+      
+      console.error("Job Application Error:", error);
+      
+      showPopupMessage(
+        "Failed to submit your job application. Please try again.",
+        "Application Error",
+        "fas fa-times-circle"
+      );
+    }
+  });
+}
 
     const settingsForm = document.getElementById("settingsForm");
-    if (settingsForm) {
-      settingsForm.addEventListener("submit", updateSettings);
-    }
+if (settingsForm) {
+  settingsForm.addEventListener("submit", updateSettings);
+}
 
-    document.getElementById("loginForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      loginUser(e);
-    });
 
-    document.getElementById("registerForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      registerUser(e);
-    });
+// LOGIN FORM
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  loginUser(e);
+});
 
-    document.getElementById("resetForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      resetPassword(e);
-    });
+// REGISTER FORM
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  registerUser(e);
+});
 
-    window.addEventListener("DOMContentLoaded", () => {
-      setTimeout(() => {
-        const adModal = document.getElementById("promoAdModal");
-        if (adModal) adModal.style.display = "flex";
-      }, 3000);
-    });
-
-    window.goToPartySection = function() {
-      closeModal('promoAdModal');
-      const partySection = document.getElementById("party");
-      if (partySection) {
-        partySection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    };
+// RESET PASSWORD FORM
+document.getElementById("resetForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  resetPassword(e);
+});
   </script>
 
   <script>
+    // General UI Helpers
     window.openModal = function(id) {
       const modal = document.getElementById(id);
       if (modal) modal.style.display = "flex";
@@ -2703,12 +2539,15 @@
       let input = document.getElementById('navSearchInput');
       let filter = input.value.toLowerCase();
       let nav = document.querySelector('.main-nav');
+      // استهداف الروابط فقط ما عدا صندوق البحث وأزرار الحساب
       let links = nav.querySelectorAll('a:not(#navCareersBtn):not(#navBookingsBtn):not(#navSettingsBtn)');
       
       links.forEach(link => {
         let text = link.textContent || link.innerText;
+        // إذا كان العنصر هو داخل الـ dropdown نبحث عنه بشكل طبيعي
         if (text.toLowerCase().indexOf(filter) > -1 || filter === '') {
           link.style.display = "";
+          // إذا كان العنصر أب لـ dropdown نظهره
           if(link.closest('.dropdown')) {
             link.closest('.dropdown').style.display = "";
           }
@@ -2721,18 +2560,19 @@
       });
     };
 
+    // Flatpickr & Booking Logic
     let checkinPicker, checkoutPicker, singleDatePicker, singleTimePicker;
     document.addEventListener("DOMContentLoaded", function() {
       checkinPicker = flatpickr("#checkinDate", { minDate: "today", dateFormat: "Y-m-d" });
       checkoutPicker = flatpickr("#checkoutDate", { minDate: "today", dateFormat: "Y-m-d" });
       singleDatePicker = flatpickr("#singleDate", { minDate: "today", dateFormat: "Y-m-d" });
       singleTimePicker = flatpickr("#singleTime", {
-        enableTime: true,
-        noCalendar: true,
-        dateFormat: "h:i K",
-        time_24hr: false,
-        minuteIncrement: 5
-      });
+  enableTime: true,
+  noCalendar: true,
+  dateFormat: "h:i K",
+  time_24hr: false,
+  minuteIncrement: 5
+});
     });
 
     window.handleBookingTypeChange = function() {
@@ -2755,161 +2595,446 @@
         checkoutPicker.set("minDate", checkinDate);
       }
     };
+// ============================================================
+// LEBANON TIMEZONE
+// Asia/Beirut - Handles Lebanon DST automatically
+// ============================================================
 
-    function lebanonDateTimeToDate(dateString, timeString) {
-      if (!dateString || !timeString) return null;
-      dateString = String(dateString).trim();
-      timeString = String(timeString).trim().toUpperCase();
-      
-      let match = timeString.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
-      let hours;
-      let minutes;
-      
-      if (match) {
-        hours = parseInt(match[1], 10);
-        minutes = parseInt(match[2], 10);
-        const period = match[3];
-        if (period === "PM" && hours !== 12) hours += 12;
-        if (period === "AM" && hours === 12) hours = 0;
-      } else {
-        match = timeString.match(/^(\d{1,2}):(\d{2})$/);
-        if (!match) return null;
-        hours = parseInt(match[1], 10);
-        minutes = parseInt(match[2], 10);
-      }
-      
-      const [year, month, day] = dateString.split("-").map(Number);
-      if (!year || !month || !day || hours < 0 || hours > 23 || minutes < 0 || minutes > 59) return null;
-      
-      let utc = Date.UTC(year, month - 1, day, hours, minutes, 0);
-      
-      function getLebanonOffset(timestamp) {
-        const parts = new Intl.DateTimeFormat("en-US", {
-          timeZone: "Asia/Beirut",
-          timeZoneName: "shortOffset",
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hourCycle: "h23"
-        }).formatToParts(new Date(timestamp));
-        
-        const tzPart = parts.find(part => part.type === "timeZoneName");
-        const value = tzPart ? tzPart.value : "GMT+3";
-        const offsetMatch = value.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
-        if (!offsetMatch) return 0;
-        
-        const sign = offsetMatch[1] === "+" ? 1 : -1;
-        const offsetHours = parseInt(offsetMatch[2], 10);
-        const offsetMinutes = parseInt(offsetMatch[3] || "0", 10);
-        return sign * (offsetHours * 60 + offsetMinutes);
-      }
-      
-      const offsetMinutes = getLebanonOffset(utc);
-      utc -= offsetMinutes * 60 * 1000;
-      return new Date(utc);
+function lebanonDateTimeToDate(dateString, timeString) {
+  if (!dateString || !timeString) return null;
+  
+  dateString = String(dateString).trim();
+  timeString = String(timeString).trim().toUpperCase();
+  
+  let match = timeString.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
+  
+  let hours;
+  let minutes;
+  
+  if (match) {
+    
+    hours = parseInt(match[1], 10);
+    minutes = parseInt(match[2], 10);
+    
+    const period = match[3];
+    
+    if (period === "PM" && hours !== 12) {
+      hours += 12;
+    }
+    
+    if (period === "AM" && hours === 12) {
+      hours = 0;
+    }
+    
+  } else {
+    
+    // Support old bookings saved as HH:mm
+    match = timeString.match(/^(\d{1,2}):(\d{2})$/);
+    
+    if (!match) return null;
+    
+    hours = parseInt(match[1], 10);
+    minutes = parseInt(match[2], 10);
+  }
+  
+  const [year, month, day] = dateString.split("-").map(Number);
+  
+  if (
+    !year ||
+    !month ||
+    !day ||
+    hours < 0 ||
+    hours > 23 ||
+    minutes < 0 ||
+    minutes > 59
+  ) {
+    return null;
+  }
+  
+  // Start with UTC guess
+  let utc = Date.UTC(
+    year,
+    month - 1,
+    day,
+    hours,
+    minutes,
+    0
+  );
+  
+  // Get Lebanon timezone offset for this exact date
+  function getLebanonOffset(timestamp) {
+    
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Beirut",
+      timeZoneName: "shortOffset",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(new Date(timestamp));
+    
+    const tzPart = parts.find(
+      part => part.type === "timeZoneName"
+    );
+    
+    const value = tzPart ? tzPart.value : "GMT+3";
+    
+    const offsetMatch = value.match(
+      /GMT([+-])(\d{1,2})(?::(\d{2}))?/
+    );
+    
+    if (!offsetMatch) {
+      return 0;
+    }
+    
+    const sign = offsetMatch[1] === "+" ? 1 : -1;
+    const offsetHours = parseInt(offsetMatch[2], 10);
+    const offsetMinutes = parseInt(offsetMatch[3] || "0", 10);
+    
+    return sign * (
+      offsetHours * 60 +
+      offsetMinutes
+    );
+  }
+  
+  const offsetMinutes = getLebanonOffset(utc);
+  
+  // Convert Lebanon local time to UTC
+  utc -= offsetMinutes * 60 * 1000;
+  
+  return new Date(utc);
+}
+    window.openMyBookings = async function(e) {
+  if (e) e.preventDefault();
+
+  if (!window.currentUser) {
+    openModal('loginModal');
+    return;
+  }
+
+  openModal('bookingsModal');
+
+  const container = document.getElementById("bookingsListContainer");
+
+  container.innerHTML = `
+    <p style="text-align:center; color:#777;">
+      Loading your bookings...
+    </p>
+  `;
+
+  try {
+
+    const {
+      getFirestore,
+      collection,
+      getDocs,
+      query,
+      where
+    } = await import(
+      "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js"
+    );
+
+    const db = getFirestore();
+
+    const q = query(
+      collection(db, "bookings"),
+      where("userId", "==", window.currentUser.uid)
+    );
+
+    const querySnapshot = await getDocs(q);
+
+    if (querySnapshot.empty) {
+
+      container.innerHTML = `
+        <p style="
+          text-align:center;
+          color:#777;
+          padding:20px;
+        ">
+          No reservations found.
+        </p>
+      `;
+
+      return;
     }
 
-    window.openMyBookings = async function(e) {
-      if (e) e.preventDefault();
+    container.innerHTML = "";
 
-      if (!window.currentUser) {
-        openModal('loginModal');
-        return;
-      }
+    querySnapshot.forEach((docSnap) => {
 
-      openModal('bookingsModal');
-      const container = document.getElementById("bookingsListContainer");
+      const b = docSnap.data();
+      const id = docSnap.id;
+      const type = b.bookingType || "N/A";
 
-      container.innerHTML = `<p style="text-align:center; color:#777;">Loading your bookings...</p>`;
+      // ==================================================
+      // CHECK IF BOOKING HAS ENDED
+      // ==================================================
 
-      try {
-        const { getFirestore, collection, getDocs, query, where } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        const db = getFirestore();
+      let bookingEnded = false;
 
-        const q = query(collection(db, "bookings"), where("userId", "==", window.currentUser.uid));
-        const querySnapshot = await getDocs(q);
+      const now = new Date();
 
-        if (querySnapshot.empty) {
-          container.innerHTML = `<p style="text-align:center; color:#777; padding:20px;">No reservations found.</p>`;
-          return;
+      // ==================================================
+      // CHALET
+      // Check-Out is the end of the booking
+      // ==================================================
+
+      if (type === "chalet") {
+
+        if (b.checkout) {
+
+          const checkoutDate = new Date(
+            String(b.checkout) + "T23:59:59"
+          );
+
+          if (!isNaN(checkoutDate.getTime())) {
+            bookingEnded = now >= checkoutDate;
+          }
         }
 
-        container.innerHTML = "";
-
-        querySnapshot.forEach((docSnap) => {
-          const b = docSnap.data();
-          const id = docSnap.id;
-          const type = b.bookingType || "N/A";
-
-          let bookingEnded = false;
-          const now = new Date();
-
-          if (type === "chalet") {
-            if (b.checkout) {
-              const checkoutDate = new Date(String(b.checkout) + "T23:59:59");
-              if (!isNaN(checkoutDate.getTime())) bookingEnded = now >= checkoutDate;
-            }
-          } else if (type === "party_ticket") {
-            bookingEnded = false;
-          } else {
-            if (b.singleDate && b.singleTime) {
-              const endDateTime = lebanonDateTimeToDate(b.singleDate, b.singleTime);
-              if (endDateTime && !isNaN(endDateTime.getTime())) bookingEnded = now >= endDateTime;
-            }
-          }
-
-          let detailsInfo = "";
-          if (type === "chalet") {
-            detailsInfo = `
-              <div style="font-size:13px; color:#555; line-height:1.6;">
-                <div><i class="fas fa-calendar-check" style="color:var(--accent); margin-right:5px;"></i><strong>Check-In:</strong> ${b.checkin || "N/A"}</div>
-                <div style="margin-top:5px;"><i class="fas fa-calendar-xmark" style="color:var(--accent-gold); margin-right:5px;"></i><strong>Check-Out:</strong> ${b.checkout || "N/A"}</div>
-              </div>`;
-          } else if (type === "party_ticket") {
-            detailsInfo = `
-              <div style="font-size:13px; color:#555; line-height:1.6;">
-                <div><i class="fas fa-ticket" style="color:var(--accent); margin-right:5px;"></i><strong>Ticket:</strong> ${b.ticketType || "N/A"}</div>
-                <div style="margin-top:5px;"><i class="fas fa-users" style="color:var(--accent-gold); margin-right:5px;"></i><strong>Persons:</strong> ${b.persons || "N/A"}</div>
-                <div style="margin-top:5px;"><i class="fas fa-dollar-sign" style="color:var(--accent-gold); margin-right:5px;"></i><strong>Total:</strong> $${b.total || "N/A"}</div>
-              </div>`;
-          } else {
-            detailsInfo = `
-              <div style="font-size:13px; color:#555; line-height:1.6;">
-                <div><i class="fas fa-calendar" style="color:var(--accent); margin-right:5px;"></i><strong>Date:</strong> ${b.singleDate || "N/A"}</div>
-                <div style="margin-top:5px;"><i class="fas fa-clock" style="color:var(--accent-gold); margin-right:5px;"></i><strong>Time:</strong> ${b.singleTime || "N/A"}</div>
-              </div>`;
-          }
-
-          let deleteButton = "";
-          if (bookingEnded || type === "party_ticket") {
-            deleteButton = `
-              <button type="button" onclick="confirmDeleteBooking('${id}')" style="width:100%; margin-top:12px; padding:10px 14px; background:#fee2e2; color:#dc2626; border:none; border-radius:10px; cursor:pointer; font-size:13px; font-weight:600;">
-                <i class="fas fa-trash-alt" style="margin-right:6px;"></i> Delete Booking
-              </button>`;
-          }
-
-          container.innerHTML += `
-            <div style="background:#f8fafc; padding:15px; border-radius:14px; border:1px solid #e2e8f0; margin-bottom:10px;">
-              <div style="font-weight:700; color:var(--accent); font-size:15px; text-transform:uppercase; margin-bottom:9px;">
-                <i class="fas fa-calendar-check" style="margin-right:6px;"></i> ${type.replace(/_/g, " ")}
-              </div>
-              ${detailsInfo}
-              <div style="font-size:12px; color:#888; margin-top:8px;">
-                <i class="fas fa-user" style="margin-right:5px;"></i><strong>Name:</strong> ${b.name || "N/A"}
-              </div>
-              ${deleteButton}
-            </div>`;
-        });
-
-      } catch (err) {
-        console.error("My Bookings Error:", err);
-        container.innerHTML = `<div style="text-align:center; color:#dc2626; padding:20px;"><p>Failed to load bookings.</p></div>`;
       }
-    };
 
+      // ==================================================
+      // OTHER BOOKINGS
+      // singleDate + singleTime
+      // ==================================================
+
+      else {
+  
+  if (b.singleDate && b.singleTime) {
+    
+    const endDateTime = lebanonDateTimeToDate(
+      b.singleDate,
+      b.singleTime
+    );
+    
+    if (endDateTime && !isNaN(endDateTime.getTime())) {
+      bookingEnded = now >= endDateTime;
+    }
+  }
+}
+
+      // ==================================================
+      // DATE / TIME DISPLAY
+      // ==================================================
+
+      let dateInfo = "";
+
+      // ------------------------------
+      // CHALET
+      // ------------------------------
+
+      if (type === "chalet") {
+
+        dateInfo = `
+          <div style="
+            font-size:13px;
+            color:#555;
+            line-height:1.6;
+          ">
+
+            <div>
+              <i
+                class="fas fa-calendar-check"
+                style="
+                  color:var(--accent);
+                  margin-right:5px;
+                "
+              ></i>
+
+              <strong>Check-In:</strong>
+              ${b.checkin || "N/A"}
+            </div>
+
+            <div style="margin-top:5px;">
+              <i
+                class="fas fa-calendar-xmark"
+                style="
+                  color:var(--accent-gold);
+                  margin-right:5px;
+                "
+              ></i>
+
+              <strong>Check-Out:</strong>
+              ${b.checkout || "N/A"}
+            </div>
+
+          </div>
+        `;
+
+      }
+
+      // ------------------------------
+      // OTHER BOOKINGS
+      // ------------------------------
+
+      else {
+
+        dateInfo = `
+          <div style="
+            font-size:13px;
+            color:#555;
+            line-height:1.6;
+          ">
+
+            <div>
+              <i
+                class="fas fa-calendar"
+                style="
+                  color:var(--accent);
+                  margin-right:5px;
+                "
+              ></i>
+
+              <strong>Date:</strong>
+              ${b.singleDate || "N/A"}
+            </div>
+
+            <div style="margin-top:5px;">
+              <i
+                class="fas fa-clock"
+                style="
+                  color:var(--accent-gold);
+                  margin-right:5px;
+                "
+              ></i>
+
+              <strong>Time:</strong>
+              ${b.singleTime || "N/A"}
+            </div>
+
+          </div>
+        `;
+      }
+
+      // ==================================================
+      // DELETE BUTTON
+      // ONLY AFTER BOOKING ENDS
+      // ==================================================
+
+      let deleteButton = "";
+
+      if (bookingEnded) {
+
+        deleteButton = `
+          <button
+            type="button"
+            onclick="confirmDeleteBooking('${id}')"
+            style="
+              width:100%;
+              margin-top:12px;
+              padding:10px 14px;
+
+              background:#fee2e2;
+              color:#dc2626;
+
+              border:none;
+              border-radius:10px;
+
+              cursor:pointer;
+
+              font-size:13px;
+              font-weight:600;
+            "
+          >
+            <i
+              class="fas fa-trash-alt"
+              style="margin-right:6px;"
+            ></i>
+
+            Delete Booking
+          </button>
+        `;
+      }
+
+      // ==================================================
+      // BOOKING CARD
+      // ==================================================
+
+      container.innerHTML += `
+        <div style="
+          background:#f8fafc;
+          padding:15px;
+          border-radius:14px;
+          border:1px solid #e2e8f0;
+          margin-bottom:2px;
+        ">
+
+          <!-- BOOKING TYPE -->
+
+          <div style="
+            font-weight:700;
+            color:var(--accent);
+            font-size:15px;
+            text-transform:uppercase;
+            margin-bottom:9px;
+          ">
+            <i
+              class="fas fa-calendar-check"
+              style="margin-right:6px;"
+            ></i>
+
+            ${type.replace(/_/g, " ")}
+          </div>
+
+          <!-- DATE / TIME -->
+
+          ${dateInfo}
+
+          <!-- GUESTS -->
+
+          <div style="
+            font-size:12px;
+            color:#888;
+            margin-top:8px;
+          ">
+
+            <i
+              class="fas fa-users"
+              style="margin-right:5px;"
+            ></i>
+
+            <strong>Guests:</strong>
+            ${b.guests || "N/A"}
+
+          </div>
+
+          <!-- DELETE UNDER SINGLE TIME / CHECKOUT -->
+
+          ${deleteButton}
+
+        </div>
+      `;
+    });
+
+  } catch (err) {
+
+    console.error("My Bookings Error:", err);
+
+    container.innerHTML = `
+      <div style="
+        text-align:center;
+        color:#dc2626;
+        padding:20px;
+      ">
+        <i
+          class="fas fa-exclamation-circle"
+          style="
+            font-size:30px;
+            margin-bottom:8px;
+          "
+        ></i>
+
+        <p style="color:#dc2626;">
+          Failed to load bookings.
+        </p>
+      </div>
+    `;
+  }
+};
     window.confirmDeleteBooking = function(id) {
       openModal('confirmDeleteModal');
       const confirmBtn = document.getElementById("confirmDeleteBtn");
@@ -2930,37 +3055,76 @@
       });
     };
 
-    const navToggle = document.querySelector(".nav-toggle");
-    const mainNav = document.querySelector(".main-nav");
-    const activitiesDropdown = document.getElementById("activitiesDropdown");
+    // Mobile Nav Toggle
+    // ============================================================
+// MOBILE NAVIGATION
+// ============================================================
 
-    if (navToggle && mainNav) {
-      navToggle.addEventListener("click", (e) => {
-        e.stopPropagation();
-        mainNav.classList.toggle("open");
-      });
-      
-      mainNav.addEventListener("click", (e) => {
-        const activitiesButton = e.target.closest("#activitiesDropdown > a");
-        if (activitiesButton) return;
-        
-        const clickedLink = e.target.closest("a");
-        if (clickedLink) {
-          mainNav.classList.remove("open");
-          if (activitiesDropdown) activitiesDropdown.classList.remove("active");
-          return;
-        }
-        
-        const clickedButton = e.target.closest("button");
-        if (clickedButton) {
-          if (clickedButton.classList.contains("auth-btn") || clickedButton.closest("#authContainer")) {
-            mainNav.classList.remove("open");
-            if (activitiesDropdown) activitiesDropdown.classList.remove("active");
-          }
-        }
-      });
+// ============================================================
+// MOBILE NAVIGATION - CLOSE AFTER ANY SECTION / BUTTON
+// ============================================================
+
+const navToggle = document.querySelector(".nav-toggle");
+const mainNav = document.querySelector(".main-nav");
+const activitiesDropdown = document.getElementById("activitiesDropdown");
+
+if (navToggle && mainNav) {
+  
+  // فتح / إغلاق القائمة
+  navToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    mainNav.classList.toggle("open");
+  });
+  
+  // عند الضغط داخل القائمة
+  mainNav.addEventListener("click", (e) => {
+    
+    // =========================
+    // ACTIVITIES
+    // =========================
+    const activitiesButton = e.target.closest("#activitiesDropdown > a");
+    
+    if (activitiesButton) {
+      // Activities تبقى مفتوحة ولا تغلق القائمة الرئيسية
+      return;
     }
-
+    
+    // =========================
+    // أي رابط داخل القائمة
+    // =========================
+    const clickedLink = e.target.closest("a");
+    
+    if (clickedLink) {
+      mainNav.classList.remove("open");
+      
+      if (activitiesDropdown) {
+        activitiesDropdown.classList.remove("active");
+      }
+      
+      return;
+    }
+    
+    // =========================
+    // LOGIN / REGISTER
+    // =========================
+    const clickedButton = e.target.closest("button");
+    
+    if (clickedButton) {
+      // إذا كان Login أو Register
+      if (
+        clickedButton.classList.contains("auth-btn") ||
+        clickedButton.closest("#authContainer")
+      ) {
+        mainNav.classList.remove("open");
+        
+        if (activitiesDropdown) {
+          activitiesDropdown.classList.remove("active");
+        }
+      }
+    }
+  });
+}
+    // Lightbox for Gallery
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
     const lightboxClose = document.getElementById("lightbox-close");
@@ -2986,6 +3150,7 @@
       });
     }
 
+    // Slider Track Navigation
     const sliderTrack = document.querySelector(".slider-track");
     const sliderPrev = document.querySelector(".slider-prev");
     const sliderNext = document.querySelector(".slider-next");
@@ -3009,6 +3174,7 @@
       });
     }
 
+    // Back to Top Button
     const topBtn = document.getElementById("topBtn");
     window.addEventListener("scroll", () => {
       if (window.scrollY > 300) {
