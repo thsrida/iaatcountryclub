@@ -750,6 +750,21 @@ html.dark #chaletModule #chaletBookingsList .text-slate-300,html.dark #chaletMod
     z-index: 1;
   }
 </style>
+
+<style id="iaat-app-loader-style">
+  #iaatStartupLoader{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;
+    background:#ffffff;
+    opacity:1;visibility:visible;transition:opacity .38s ease,visibility .38s ease}
+  #iaatStartupLoader.iaat-loader-hide{opacity:0;visibility:hidden;pointer-events:none}
+  .iaat-loader-ring{width:58px;height:58px;border-radius:50%;border:3px solid #e5e7eb;
+    border-top-color:#eab308;border-right-color:#38bdf8;animation:iaatSpin .9s linear infinite}
+  .iaat-loader-content{display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px;text-align:center}
+  .iaat-loader-ring{width:64px;height:64px;border-width:3px;box-shadow:0 0 24px rgba(56,189,248,.16)}
+  .iaat-loader-title{font-size:clamp(20px,4vw,25px);font-weight:900;letter-spacing:.12em;color:#17324d;text-shadow:none}
+  .iaat-loader-status{display:flex;align-items:center;gap:10px;color:#64748b;font-size:12px;font-weight:700;margin-top:2px}
+  @keyframes iaatSpin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.iaat-loader-ring{animation:none}}
+</style>
 </head>
 <body class="bg-slate-100 dark:bg-mono-950 text-mono-900 dark:text-mono-50 font-sans min-h-screen w-full flex flex-col antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300">
 
@@ -788,6 +803,21 @@ html.dark #chaletModule #chaletBookingsList .text-slate-300,html.dark #chaletMod
         </div>
     </div>
 
+<!-- Branded startup loader: Firebase checks the saved login before showing the sign-in screen -->
+<div id="iaatStartupLoader" role="status" aria-label="Loading IAAT Country Club">
+  <div class="iaat-loader-content">
+    <div class="relative flex items-center justify-center" style="width:72px;height:72px">
+      <div class="iaat-loader-ring absolute"></div>
+ 
+    </div>
+    <div class="iaat-loader-title">IAAT COUNTRY CLUB</div>
+    <div class="iaat-loader-status">
+      <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+      جاري تجهيز النظام...
+    </div>
+  </div>
+</div>
+
     <!-- LUXURY PASSWORD LOCK SCREEN OVERLAY (RE-DESIGNED & CLEANED) -->
     <div id="lockScreen" class="fixed inset-0 bg-slate-950/95 backdrop-blur-2xl z-50 flex items-center justify-center p-4 overflow-y-auto">
         <div id="lockCard" class="glass-luxury gold-glow-border rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center space-y-5 relative overflow-hidden my-auto">
@@ -796,7 +826,7 @@ html.dark #chaletModule #chaletBookingsList .text-slate-300,html.dark #chaletMod
             <div class="flex justify-center mb-1">
                 <div class="relative inline-flex">
                     <div class="w-20 h-20 bg-white dark:bg-mono-900 rounded-2xl p-2 border border-gold-500/40 shadow-inner flex items-center justify-center relative z-10">
-                        <img src="https://j.top4top.io/p_394764vo31.png" alt="Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/100x100/0ea5e9/ffffff?text=Iaat+Club'">
+                        <img src="https://j.top4top.io/p_394764vo31.png" alt="Iaat Country Club Logo" referrerpolicy="no-referrer" loading="eager" decoding="async" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='https://placehold.co/100x100/0ea5e9/ffffff?text=Iaat+Club';">
                     </div>
                     <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-gold-500 to-cyanGlow-500 blur-sm opacity-40 animate-pulse"></div>
                 </div>
@@ -952,7 +982,7 @@ html.dark #chaletModule #chaletBookingsList .text-slate-300,html.dark #chaletMod
     <!-- Top Navigation Bar -->
     <header class="bg-white/90 dark:bg-mono-900/90 backdrop-blur-md border-b border-slate-200 dark:border-mono-800 sticky top-0 z-30 shadow-xs w-full transition-colors">
         <div class="iaat-topbar-layout">
-            <div class="iaat-topbar-logo"><img src="https://j.top4top.io/p_394764vo31.png" alt="IAAT logo"></div>
+            <div class="iaat-topbar-logo"><img src="https://j.top4top.io/p_394764vo31.png" alt="IAAT logo" referrerpolicy="no-referrer" loading="eager" decoding="async"></div>
             <div class="iaat-topbar-title"><strong>IAAT CLUB OS</strong><small>COUNTRY CLUB MANAGEMENT</small></div>
             <button id="premiumMenuTrigger" type="button" onclick="togglePremiumMenu(true)" class="premium-menu-trigger" aria-label="فتح القائمة الرئيسية">
                 <span class="menu-trigger-icon"><i class="fa-solid fa-bars-staggered"></i></span>
@@ -964,7 +994,7 @@ html.dark #chaletModule #chaletBookingsList .text-slate-300,html.dark #chaletMod
     <div id="premiumMenuOverlay" class="premium-menu-overlay" onclick="togglePremiumMenu(false)"></div>
     <aside id="premiumSideMenu" class="premium-side-menu" aria-label="القائمة الجانبية" aria-hidden="true">
       <div class="premium-menu-head">
-        <div class="premium-menu-brand"><img src="https://j.top4top.io/p_394764vo31.png" alt="Iaat Club"><div><strong>Iaat Club OS</strong><small>CONTROL CENTER</small></div></div>
+        <div class="premium-menu-brand"><img src="https://j.top4top.io/p_394764vo31.png" alt="Iaat Club" referrerpolicy="no-referrer" loading="eager" decoding="async"><div><strong>Iaat Club OS</strong><small>CONTROL CENTER</small></div></div>
         <button class="premium-close-btn" onclick="togglePremiumMenu(false)" aria-label="إغلاق القائمة"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="premium-menu-welcome"><div class="welcome-orb"><i class="fa-solid fa-user-shield"></i></div><div><small>أهلاً بك من جديد</small><strong id="sideMenuUserName">المستخدم</strong><span class="welcome-status"><i></i> الجلسة نشطة</span></div></div>
@@ -1933,13 +1963,20 @@ html.dark #chaletModule #chaletBookingsList .text-slate-300,html.dark #chaletMod
                 window.showToast?.("تعذر تحميل الحجوزات من قاعدة البيانات", "error");
             });
         };
-        // Authentication state is authoritative; never restore a session from sessionStorage.
-        onAuthStateChanged(auth, async (user) => {
-            if (!user) {
-                window.iaatSetCurrentEmployeeProfile?.(null);
-                return;
+        // Authentication state is authoritative; the app splash stays visible until Firebase resolves the session.
+        const hideIaatStartupLoader = () => {
+            const loader = document.getElementById('iaatStartupLoader');
+            if (loader) {
+                loader.classList.add('iaat-loader-hide');
+                setTimeout(() => loader.remove(), 420);
             }
+        };
+        onAuthStateChanged(auth, async (user) => {
             try {
+                if (!user) {
+                    window.iaatSetCurrentEmployeeProfile?.(null);
+                    return;
+                }
                 const rawProfile = await resolveUserProfileDoc(user.uid, user.email);
                 if (!rawProfile) {
                     await signOut(auth);
@@ -1968,6 +2005,7 @@ html.dark #chaletModule #chaletBookingsList .text-slate-300,html.dark #chaletMod
                 window.iaatAuth.currentProfile = await window.iaatEnsureEmployeeDisplayName(window.iaatAuth.currentProfile);
                 if (!window.iaatAuth.currentProfile.active) {
                     await signOut(auth);
+                    window.iaatSetCurrentEmployeeProfile?.(null);
                     return;
                 }
                 window.iaatSetCurrentEmployeeProfile?.(window.iaatAuth.currentProfile);
@@ -1978,9 +2016,14 @@ html.dark #chaletModule #chaletBookingsList .text-slate-300,html.dark #chaletMod
                 window.applyPartyPermissions?.();
             } catch (err) {
                 console.error("Employee profile verification failed:", err);
-                await signOut(auth);
+                try { await signOut(auth); } catch (_) {}
+                window.iaatSetCurrentEmployeeProfile?.(null);
+            } finally {
+                // A returning authenticated user goes straight to the app; no login form flash.
+                hideIaatStartupLoader();
             }
         });
+
     </script>
 
     <!-- App Logic Scripts -->
@@ -2055,6 +2098,7 @@ html.dark #chaletModule #chaletBookingsList .text-slate-300,html.dark #chaletMod
         let memberToDeleteId = null;
 
         let systemActiveMonth = null;
+        let systemPaidMonth = null;
         let isSystemLockedByDebt = false;
         let isSystemManuallyDisabled = false;
 
@@ -2161,17 +2205,21 @@ html.dark #chaletModule #chaletBookingsList .text-slate-300,html.dark #chaletMod
             try {
                 window.onSnapshot(window.doc(window.db, "system_settings", "subscription"), (docSnap) => {
                     if (docSnap.exists()) {
-                        const data = docSnap.data();
+                        const data = docSnap.data() || {};
                         systemActiveMonth = data.activeMonth || getCurrentYearMonth();
+                        // A month is considered paid only after the administrator confirms receipt.
+                        systemPaidMonth = data.lastPaidMonth || (Number(data.amountPaid) >= 180 ? data.activeMonth : null);
                         isSystemManuallyDisabled = data.systemDisabled === true;
                     } else {
                         systemActiveMonth = getCurrentYearMonth();
+                        systemPaidMonth = null;
                         isSystemManuallyDisabled = false;
                     }
                     evaluateSystemAccessState();
                 });
             } catch(e) {
                 systemActiveMonth = getCurrentYearMonth();
+                systemPaidMonth = null;
                 isSystemManuallyDisabled = false;
                 evaluateSystemAccessState();
             }
@@ -2181,21 +2229,25 @@ html.dark #chaletModule #chaletBookingsList .text-slate-300,html.dark #chaletMod
             const now = new Date();
             const dayOfMonth = now.getDate();
             const currentYM = getCurrentYearMonth();
-
             const reminderBar = document.getElementById('systemPayReminderBar');
             const expiredLockBanner = document.getElementById('lockSystemExpiredBanner');
+            const paidThisMonth = systemPaidMonth === currentYM;
 
-            if (dayOfMonth >= 27 && systemActiveMonth <= currentYM) {
-                reminderBar.classList.remove('hidden');
-            } else {
-                reminderBar.classList.add('hidden');
-            }
+            // Show the reminder only from the 27th until payment is confirmed.
+            reminderBar.classList.toggle('hidden', !(dayOfMonth >= 27 && !paidThisMonth));
 
-            isSystemLockedByDebt = isSystemManuallyDisabled || systemActiveMonth < currentYM;
+            // A late/unpaid previous month or a manual shutdown blocks every non-admin account.
+            isSystemLockedByDebt = isSystemManuallyDisabled || (!!systemActiveMonth && systemActiveMonth < currentYM);
             expiredLockBanner.classList.toggle('hidden', !isSystemLockedByDebt);
             if (isSystemLockedByDebt && currentEmployeeProfile && currentEmployeeProfile.role !== 'admin') {
                 lockSystem();
             }
+        }
+
+        // Keep the due-date banner and lock state accurate if the page stays open across midnight.
+        if (!window._iaatBillingClockStarted) {
+            window._iaatBillingClockStarted = true;
+            window.setInterval(evaluateSystemAccessState, 60 * 1000);
         }
 
         window.iaatCheckSystemLocked = async function() {
@@ -2224,14 +2276,19 @@ html.dark #chaletModule #chaletBookingsList .text-slate-300,html.dark #chaletMod
         async function activateCurrentMonthSubscription() {
             try {
                 const currentYM = getCurrentYearMonth();
+                const paymentTimestamp = new Date().toISOString();
                 await window.setDoc(window.doc(window.db, "system_settings", "subscription"), {
                     activeMonth: currentYM,
+                    lastPaidMonth: currentYM,
                     systemDisabled: false,
-                    lastPaymentDate: new Date().toISOString(),
+                    lastPaymentDate: paymentTimestamp,
                     amountPaid: 180
-                });
+                }, { merge: true });
+                systemActiveMonth = currentYM;
+                systemPaidMonth = currentYM;
                 isSystemManuallyDisabled = false;
                 isSystemLockedByDebt = false;
+                document.getElementById('systemPayReminderBar').classList.add('hidden');
                 document.getElementById('lockSystemExpiredBanner').classList.add('hidden');
                 playSound('success');
                 showToast("تم تفعيل النظام بنجاح وإعادة السماح بدخول الموظفين.", "success");
@@ -2245,10 +2302,10 @@ html.dark #chaletModule #chaletBookingsList .text-slate-300,html.dark #chaletMod
         async function deactivateCurrentSubscription() {
             try {
                 await window.setDoc(window.doc(window.db, "system_settings", "subscription"), {
-                    activeMonth: getCurrentYearMonth(),
+                    activeMonth: systemActiveMonth || getCurrentYearMonth(),
                     systemDisabled: true,
-                    lastPaymentDate: new Date().toISOString()
-                });
+                    manuallyDisabledAt: new Date().toISOString()
+                }, { merge: true });
                 isSystemManuallyDisabled = true;
                 isSystemLockedByDebt = true;
                 document.getElementById('lockSystemExpiredBanner').classList.remove('hidden');
